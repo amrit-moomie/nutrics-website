@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join the waitlist - Nutrics</title>
+    <meta
+      name="description"
+      content="Nutrics opens in Toronto in January 2027 with a founding group of 150 customers. Join the waitlist and we'll be in touch before launch."
+    />
+    <link rel="canonical" href="https://www.nutrics.ca/waitlist" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nutrics" />
+    <meta property="og:url" content="https://www.nutrics.ca/waitlist" />
+    <meta property="og:title" content="Join the Nutrics waitlist" />
+    <meta property="og:description" content="Nutrics opens in Toronto in January 2027 with a founding group of 150 customers. Join the waitlist." />
+    <meta property="og:image" content="https://www.nutrics.ca/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nutrics: personalized nutrition, cooked fresh by trusted Toronto kitchens" />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Join the Nutrics waitlist" />
+    <meta name="twitter:description" content="Nutrics opens in Toronto in January 2027 with a founding group of 150 customers. Join the waitlist." />
+    <meta name="twitter:image" content="https://www.nutrics.ca/assets/og-image.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="waitlist.css" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-icon-180x180.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body class="waitlist-page">
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <a href="/" class="logo">
+            <img
+              src="assets/brand/nutrics-wordmark.svg"
+              alt="Nutrics"
+              width="159"
+              height="34"
+            />
+          </a>
+          <div class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/#engine">How It Works</a>
+            <a href="/partners">Partners</a>
+            <a href="/team">Team</a>
+          </div>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="waitlist">
+      <div class="container waitlist-grid">
+        <div class="waitlist-copy">
+          <span class="waitlist-eyebrow">
+            <i class="fas fa-calendar-check" aria-hidden="true"></i>
+            Founding Toronto launch &mdash; January 2027
+          </span>
+          <h1>Join the first 150</h1>
+          <p class="waitlist-lede">
+            Nutrics opens in Toronto with a founding group of 150 customers.
+            Leave your name and email and we'll be in touch before launch.
+          </p>
+          <ul class="waitlist-points">
+            <li><i class="fas fa-bullseye" aria-hidden="true"></i> Built around your goals</li>
+            <li><i class="fas fa-utensils" aria-hidden="true"></i> Meals you'll actually want</li>
+            <li><i class="fas fa-arrows-rotate" aria-hidden="true"></i> Adapts every week</li>
+            <li><i class="fas fa-truck-fast" aria-hidden="true"></i> Cooked &amp; delivered</li>
+          </ul>
+        </div>
+
+        <div class="waitlist-card">
+          <form id="waitlistForm" novalidate>
+            <h2>Save your spot</h2>
+            <div class="form-group">
+              <label for="waitlistName">Name</label>
+              <input
+                type="text"
+                id="waitlistName"
+                name="name"
+                autocomplete="name"
+                placeholder="Your name"
+                maxlength="100"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="waitlistEmail">Email</label>
+              <input
+                type="email"
+                id="waitlistEmail"
+                name="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                maxlength="254"
+                required
+              />
+            </div>
+            <!-- Spam trap: hidden from people, filled by bots; never sent anywhere. -->
+            <div class="waitlist-trap" aria-hidden="true">
+              <label for="waitlistWebsite">Website</label>
+              <input type="text" id="waitlistWebsite" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <button type="submit" class="btn waitlist-submit" id="waitlistSubmit">
+              Join the waitlist
+            </button>
+            <p class="form-status" id="waitlistStatus" role="status" aria-live="polite"></p>
+            <p class="waitlist-consent">
+              By joining, you agree to get emails from Nutrics about the Toronto
+              launch. No spam; unsubscribe any time. See our
+              <a href="/privacy">Privacy Policy</a>.
+            </p>
+          </form>
+
+          <div class="waitlist-done" id="waitlistDone" hidden>
+            <span class="waitlist-done-icon"><i class="fas fa-check" aria-hidden="true"></i></span>
+            <h2 tabindex="-1" id="waitlistDoneTitle">You're on the list</h2>
+            <p>We'll email you before Nutrics opens in Toronto.</p>
+            <a href="/" class="btn btn-outline waitlist-home">Back to Nutrics</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <h3 class="footer-brand"><img src="assets/brand/nutrics-wordmark-cream.svg" alt="Nutrics" width="140" height="30" /></h3>
+            <p>
+              Personalized nutrition plans and meal deliveries tailored to your
+              unique needs and goals.
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="/#engine">Technology</a></li>
+              <li><a href="/#how-it-works">The App</a></li>
+              <li><a href="/team">Team</a></li>
+              <li><a href="/#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>For Partners</h3>
+            <ul class="footer-links">
+              <li><a href="/partners">Kitchen partners</a></li>
+              <li><a href="mailto:amrit@nutrics.ca?subject=Investor%20Inquiry">Investor inquiries</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>
+            &copy; 2026 Nutrics. All rights reserved. |
+            <a href="/privacy">Privacy Policy</a> |
+            <a href="/terms">Terms of Service</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle (same as the other pages)
+      document.getElementById("mobileMenuBtn").addEventListener("click", function () {
+        document.getElementById("navLinks").classList.toggle("active");
+        const icon = this.querySelector("i");
+        icon.classList.toggle("fa-bars");
+        icon.classList.toggle("fa-times");
+      });
+    </script>
+    <script src="waitlist.js" defer></script>
+  </body>
+</html>

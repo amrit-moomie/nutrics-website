@@ -1,0 +1,199 @@
+/*
+ * Waitlist page — one screen: the pitch on the left, the signup card on the right.
+ * Uses the main site's tokens and type roles (styles.css).
+ */
+
+.waitlist {
+    padding: 9rem 0 6rem;
+    background:
+        radial-gradient(80% 70% at 100% 0%, rgba(var(--primary-rgb), 0.08) 0%, transparent 60%),
+        var(--paper-2);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.waitlist-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.waitlist-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    font-size: var(--fs-caps);
+    font-weight: 600;
+    letter-spacing: var(--track-caps);
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--primary-text);
+}
+
+.waitlist h1 {
+    font-family: var(--display);
+    font-size: var(--fs-display-l);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: var(--track-display);
+    margin-bottom: 1.25rem;
+}
+
+.waitlist-lede {
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--gray);
+    max-width: 480px;
+    margin-bottom: 2rem;
+}
+
+.waitlist-points {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 1.5rem;
+    max-width: 480px;
+}
+
+.waitlist-points li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+}
+
+.waitlist-points i {
+    color: var(--primary);
+    width: 1.1rem;
+    text-align: center;
+}
+
+.waitlist-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lift);
+    padding: 2.5rem;
+}
+
+.waitlist-card h2 {
+    font-family: var(--display);
+    font-size: var(--fs-title-l);
+    font-weight: 400;
+    line-height: 1.23;
+    margin-bottom: 1.5rem;
+}
+
+.waitlist-card .form-group {
+    margin-bottom: 1.1rem;
+}
+
+.waitlist-card .form-group label {
+    font-weight: 600;
+}
+
+/* 16px inputs: smaller text makes iOS zoom the page on focus. */
+.waitlist-card .form-group input {
+    font-size: 1rem;
+}
+
+.waitlist-submit {
+    width: 100%;
+    margin-top: 0.4rem;
+}
+
+.waitlist-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+.waitlist-card .form-status {
+    margin: 1rem 0 0;
+}
+
+.waitlist-consent {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--gray);
+}
+
+.waitlist-consent a {
+    color: var(--primary-text);
+}
+
+/* Off-screen rather than display:none, so naive bots still see and fill it. */
+.waitlist-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.waitlist-done {
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.waitlist-done-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--amber);
+    font-size: 1.3rem;
+}
+
+.waitlist-done h2 {
+    margin-bottom: 0.5rem;
+}
+
+.waitlist-done h2:focus {
+    outline: none;
+}
+
+.waitlist-done p {
+    color: var(--gray);
+    margin-bottom: 1.75rem;
+}
+
+/* The outline button is authored for dark bands; on this light card make it navy. */
+.waitlist-home {
+    color: var(--navy);
+    border-color: var(--line);
+}
+
+.waitlist-home:hover {
+    background: rgba(35, 64, 84, 0.06);
+    border-color: var(--navy);
+}
+
+@media (max-width: 900px) {
+    .waitlist {
+        padding: 7.5rem 0 4rem;
+    }
+
+    .waitlist-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .waitlist-card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .waitlist-points {
+        grid-template-columns: 1fr;
+    }
+}

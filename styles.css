@@ -1,33 +1,75 @@
 :root {
-    /* Core brand — warm, food-forward, not tech-blue */
-    --primary: #ff5a36;
-    /* Coral */
-    --primary-dark: #e8481f;
-    --amber: #f2a13a;
-    --ink: #17130f;
-    --ink-2: #211b15;
-    --paper: #faf6f1;
-    --paper-2: #f1ebe2;
+    /* Brand — the Nutrics brand identity (nutrics-branding repo): navy, orange, cream.
+       Every other value is derived from those three, as in the app's theme/tokens.ts. */
+    --navy: #234054;
+    --orange: #de6f0c;
+    --cream: #f1ebde;
+
+    /* Orange is the one accent: fills, icons, rules, buttons. */
+    --primary: var(--orange);
+    --primary-rgb: 222, 111, 12;
+    --primary-dark: #b95a06; /* hover / pressed */
+    /* Orange for words on cream: brand orange is 2.8:1 there, this is 4.6:1. */
+    --primary-text: #a85206;
+    /* Orange for large display words on cream (3.3:1, AA for large text). */
+    --primary-display: #c9640a;
+    /* Orange for words and small marks on navy (5.3:1). */
+    --amber: #f3a45e;
+    --amber-rgb: 243, 164, 94;
+
+    /* Ink is navy. The page is authored as "on-dark" bands (header, hero, engine…) with
+       light text in rgba(var(--on-rgb), a) over var(--ink); see "Light bands" at the end
+       of this file for how those bands render on cream. */
+    --ink: var(--navy);
+    --ink-rgb: 35, 64, 84;
+    --ink-2: #1c3546;
+    --ink-3: #2c4d63;
+    --on-rgb: 241, 235, 222; /* cream: text and glass on navy */
+
+    /* Surfaces: cream paper, a deeper cream for alternating bands, a lighter one for cards. */
+    --paper: var(--cream);
+    --paper-rgb: 241, 235, 222;
+    --paper-2: #e8e0cf;
+    --card: #f8f4eb;
     --white: #ffffff;
-    --gray: #7a7268;
-    --gray-light: #e6ded2;
-    --line: rgba(23, 19, 15, 0.1);
+    --gray: #5d6b75; /* muted text, 4.6:1 on paper */
+    --gray-light: #d9d0bf;
+    --line: rgba(35, 64, 84, 0.12);
 
-    /* Macro-split chart colors — used by the Plan Alignment ring only.
-       Coral/amber already carry the brand accent, so protein/carbs reuse
-       them; fat gets a muted sage so all three read apart at a glance
-       without introducing a cold, off-brand hue. */
-    --macro-protein: var(--primary);
-    --macro-carbs: var(--amber);
-    --macro-fat: #6b8f6a;
+    /* Plan Alignment ring — as the app: protein orange, carbs navy, fat a muted sand. */
+    --macro-protein: var(--orange);
+    --macro-carbs: var(--navy);
+    --macro-fat: #c9bfae;
 
-    --shadow-glow: 0 20px 50px rgba(255, 90, 54, 0.28);
-    --shadow-soft: 0 10px 30px rgba(23, 19, 15, 0.06);
-    --shadow-lift: 0 30px 60px rgba(23, 19, 15, 0.14);
+    --shadow-glow: 0 18px 40px rgba(222, 111, 12, 0.26);
+    --shadow-soft: 0 10px 30px rgba(35, 64, 84, 0.07);
+    --shadow-lift: 0 30px 60px rgba(35, 64, 84, 0.16);
 
     --radius: 18px;
     --radius-sm: 10px;
-    --display: "Fraunces", serif;
+
+    /* Type — the Nutrics typography sheet: DM Serif Display for display, headline and
+       title roles (and big numbers); Source Sans 3 for everything else. The sheet is
+       sized for the app; the website keeps its families, weights, tracking and caps,
+       and lets the display and headline roles grow on wide screens. */
+    --display: "DM Serif Display", Georgia, serif;
+    --body: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, sans-serif;
+
+    --fs-display-l: clamp(2.375rem, 1.5rem + 3.4vw, 4.5rem); /* sheet 38/40, -1.2px */
+    --fs-display-m: 1.875rem;                                 /* 30/30, big numbers */
+    --fs-headline: clamp(1.5625rem, 1.05rem + 1.9vw, 2.75rem); /* 25/30, -0.3px */
+    --fs-title-l: 1.375rem;   /* 22/27 section and card titles */
+    --fs-title-m: 1.125rem;   /* 18/22 */
+    --fs-title-s: 1rem;       /* 16/20 */
+    --fs-caps: 0.875rem;      /* eyebrows; sheet 16/20 semibold caps, 1.9px */
+    --fs-body-l: 1rem;        /* 16/20 paragraphs, list rows */
+    --fs-body-m: 0.875rem;    /* 14/18 caps step names */
+    --fs-label: 0.75rem;      /* 12/15 captions, supporting text */
+    --fs-field: 0.875rem;     /* 14/18 field headers */
+    --track-display: -0.032em;
+    --track-headline: -0.012em;
+    --track-caps: 0.12em;
+    --track-caps-m: 0.1em;
 
     /* Light mode only — tell the UA so native form-control and scrollbar
        chrome render with the light palette. */
@@ -46,16 +88,19 @@ html {
 }
 
 body {
-    font-family: "Inter", sans-serif;
+    font-family: var(--body);
+    font-size: var(--fs-body-l);
     line-height: 1.6;
     color: var(--ink);
     background-color: var(--paper);
     -webkit-font-smoothing: antialiased;
+    /* DM Serif Display has a single weight: show it as drawn instead of a faux bold. */
+    font-synthesis-weight: none;
 }
 
 ::selection {
     background: var(--primary);
-    color: white;
+    color: var(--white);
 }
 
 /* Utility Classes */
@@ -73,38 +118,40 @@ body {
     gap: 0.5rem;
     padding: 15px 32px;
     background: var(--primary);
-    color: white;
+    color: var(--white);
     border-radius: 8px;
     text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.25;
     border: none;
     cursor: pointer;
     box-shadow: var(--shadow-glow);
     transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, background 0.3s ease;
+    font-family: inherit;
 }
 
 .btn:hover {
     transform: translateY(-3px);
     background: var(--primary-dark);
-    box-shadow: 0 25px 45px rgba(255, 90, 54, 0.38);
+    box-shadow: 0 25px 45px rgba(var(--primary-rgb), 0.38);
 }
 
 .btn-secondary {
-    background: var(--amber);
-    box-shadow: 0 20px 50px rgba(242, 161, 58, 0.28);
+    background: var(--navy);
+    box-shadow: 0 20px 50px rgba(var(--amber-rgb), 0.28);
 }
 
 .btn-outline {
     background: transparent;
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    color: white;
+    border: 1.5px solid rgba(var(--on-rgb), 0.35);
+    color: rgb(var(--on-rgb));
     box-shadow: none;
 }
 
 .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: white;
+    background: rgba(var(--on-rgb), 0.1);
+    border-color: rgb(var(--on-rgb));
     box-shadow: none;
 }
 
@@ -146,9 +193,9 @@ header {
     top: 0;
     left: 0;
     width: 100%;
-    background-color: rgba(23, 19, 15, 0.96);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 10px 30px rgba(23, 19, 15, 0.25);
+    background-color: rgba(var(--ink-rgb), 0.96);
+    border-bottom: 1px solid rgba(var(--on-rgb), 0.1);
+    box-shadow: 0 10px 30px rgba(var(--ink-rgb), 0.25);
     z-index: 1000;
 }
 
@@ -162,17 +209,21 @@ header {
 .logo {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.5rem;
-    color: white;
     text-decoration: none;
-    letter-spacing: -0.01em;
 }
 
+/* The brand's logo + wordmark. 34px tall renders it ~160px wide, well above the brand
+   guide's 80px digital minimum for the full logo. */
 .logo img {
-    filter: brightness(0) invert(1);
+    display: block;
+    height: 34px;
+    width: auto;
+}
+
+@media (max-width: 768px) {
+    .logo img {
+        height: 28px;
+    }
 }
 
 .nav-links {
@@ -182,9 +233,9 @@ header {
 
 .nav-links a {
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.85);
-    font-weight: 500;
-    font-size: 0.95rem;
+    color: rgba(var(--on-rgb), 0.85);
+    font-weight: 600;
+    font-size: 1rem;
     position: relative;
     transition: color 0.3s;
 }
@@ -202,7 +253,7 @@ header {
 }
 
 .nav-links a:hover {
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 .nav-links a:hover::after {
@@ -215,7 +266,7 @@ header {
     border: none;
     cursor: pointer;
     font-size: 1.5rem;
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 /* Hero Section */
@@ -226,7 +277,7 @@ header {
     display: flex;
     align-items: center;
     padding: 0;
-    background: radial-gradient(120% 100% at 100% 0%, #2a2019 0%, var(--ink) 55%);
+    background: radial-gradient(120% 100% at 100% 0%, var(--ink-3) 0%, var(--ink) 55%);
 }
 
 .hero-numeral {
@@ -237,7 +288,7 @@ header {
     font-weight: 600;
     font-size: 42vw;
     line-height: 1;
-    color: rgba(255, 255, 255, 0.035);
+    color: rgba(var(--on-rgb), 0.035);
     z-index: 0;
     pointer-events: none;
     user-select: none;
@@ -263,7 +314,7 @@ header {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, rgba(23, 19, 15, 0.55) 0%, rgba(23, 19, 15, 0.15) 60%);
+    background: linear-gradient(90deg, rgba(var(--ink-rgb), 0.55) 0%, rgba(var(--ink-rgb), 0.15) 60%);
     z-index: 1;
 }
 
@@ -283,16 +334,18 @@ header {
 
 .hero-eyebrow {
     display: inline-block;
-    font-size: 0.8rem;
+    font-size: var(--fs-caps);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--track-caps);
     text-transform: uppercase;
     color: var(--amber);
     margin-bottom: 1.25rem;
+    font-family: var(--body);
+    line-height: 1.25;
 }
 
 .hero-description {
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(var(--on-rgb), 0.78);
     margin-bottom: 2.25rem;
     text-shadow: none;
     max-width: 500px;
@@ -300,22 +353,22 @@ header {
 
 .hero h1 {
     font-family: var(--display);
-    font-size: 4.4rem;
-    font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-size: var(--fs-display-l);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: var(--track-display);
     margin-bottom: 1.5rem;
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 .hero-highlight {
-    color: var(--primary);
+    color: var(--primary-display);
     font-style: italic;
 }
 
 .hero p {
     font-size: 1.15rem;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(var(--on-rgb), 0.78);
     margin-bottom: 2rem;
     max-width: 600px;
 }
@@ -379,7 +432,7 @@ header {
     font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(var(--on-rgb), 0.72);
 }
 
 .flow-tag b {
@@ -389,8 +442,8 @@ header {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(var(--on-rgb), 0.1);
+    border: 1px solid rgba(var(--on-rgb), 0.18);
     color: var(--amber);
     font-family: var(--display);
     font-size: 0.75rem;
@@ -398,12 +451,12 @@ header {
 }
 
 .flow-card {
-    background: linear-gradient(180deg, rgba(23, 19, 15, 0.5), rgba(23, 19, 15, 0.38));
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(180deg, rgba(var(--ink-rgb), 0.5), rgba(var(--ink-rgb), 0.38));
+    border: 1px solid rgba(var(--on-rgb), 0.16);
     backdrop-filter: blur(18px);
     border-radius: var(--radius);
     box-shadow: var(--shadow-lift);
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 /* Step 1 — the targets */
@@ -414,7 +467,7 @@ header {
 .flow-who {
     display: block;
     font-size: 0.7rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--on-rgb), 0.5);
     margin-bottom: 0.5rem;
 }
 
@@ -429,8 +482,8 @@ header {
 
 .flow-kcal {
     font-family: var(--display);
-    font-size: 2.1rem;
-    font-weight: 600;
+    font-size: var(--fs-display-m);
+    font-weight: 400;
     line-height: 1;
     white-space: nowrap;
 }
@@ -440,10 +493,10 @@ header {
 }
 
 .flow-kcal small {
-    font-family: "Inter", sans-serif;
+    font-family: var(--body);
     font-size: 0.74rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--on-rgb), 0.5);
 }
 
 .flow-goal {
@@ -453,9 +506,9 @@ header {
     flex: none;
     padding: 0.3rem 0.65rem;
     border-radius: 999px;
-    background: rgba(255, 90, 54, 0.16);
-    border: 1px solid rgba(255, 90, 54, 0.38);
-    color: #ffb9a4;
+    background: rgba(var(--primary-rgb), 0.16);
+    border: 1px solid rgba(var(--primary-rgb), 0.38);
+    color: var(--amber);
     font-size: 0.72rem;
     font-weight: 600;
     white-space: nowrap;
@@ -474,7 +527,7 @@ header {
 .flow-macros div {
     padding: 0.55rem 0.65rem;
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(var(--on-rgb), 0.05);
 }
 
 .flow-macros em {
@@ -483,7 +536,7 @@ header {
     font-size: 0.66rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--on-rgb), 0.5);
     margin-bottom: 0.15rem;
 }
 
@@ -494,11 +547,11 @@ header {
 }
 
 .flow-macros i {
-    font-family: "Inter", sans-serif;
+    font-family: var(--body);
     font-style: normal;
     font-size: 0.72rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--on-rgb), 0.5);
 }
 
 /* Step 2 — the match */
@@ -516,9 +569,9 @@ header {
     height: 52px;
     border-radius: 2px;
     background: linear-gradient(180deg,
-            rgba(255, 255, 255, 0.04),
-            rgba(255, 255, 255, 0.24),
-            rgba(255, 255, 255, 0.04));
+            rgba(var(--on-rgb), 0.04),
+            rgba(var(--on-rgb), 0.24),
+            rgba(var(--on-rgb), 0.04));
 }
 
 .flow-beam i {
@@ -530,7 +583,7 @@ header {
     margin-left: -3px;
     border-radius: 50%;
     background: var(--amber);
-    box-shadow: 0 0 10px rgba(242, 161, 58, 0.85);
+    box-shadow: 0 0 10px rgba(var(--amber-rgb), 0.85);
     animation: beamDrop 2.4s linear infinite;
 }
 
@@ -568,17 +621,17 @@ header {
 .flow-chips span {
     padding: 0.3rem 0.65rem;
     border-radius: 999px;
-    background: rgba(23, 19, 15, 0.45);
+    background: rgba(var(--ink-rgb), 0.45);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(var(--on-rgb), 0.16);
     font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(var(--on-rgb), 0.82);
 }
 
 .flow-chips .more {
     background: transparent;
     border-style: dashed;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--on-rgb), 0.5);
 }
 
 /* Step 2's single summary chip — the step label already says "matched
@@ -586,9 +639,9 @@ header {
 .flow-chip-summary {
     padding: 0.35rem 0.75rem;
     border-radius: 999px;
-    background: rgba(255, 90, 54, 0.12);
-    border: 1px solid rgba(255, 90, 54, 0.32);
-    color: #ffb9a4;
+    background: rgba(var(--primary-rgb), 0.12);
+    border: 1px solid rgba(var(--primary-rgb), 0.32);
+    color: var(--amber);
     font-size: 0.78rem;
     font-weight: 600;
 }
@@ -613,7 +666,7 @@ header {
 }
 
 .flow-meals li+li {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--on-rgb), 0.08);
 }
 
 @keyframes mealIn {
@@ -634,8 +687,8 @@ header {
     width: 30px;
     height: 30px;
     border-radius: 9px;
-    background: linear-gradient(140deg, rgba(255, 90, 54, 0.3), rgba(242, 161, 58, 0.22));
-    color: #ffd9c9;
+    background: linear-gradient(140deg, rgba(var(--primary-rgb), 0.3), rgba(var(--amber-rgb), 0.22));
+    color: var(--amber);
     font-size: 0.78rem;
 }
 
@@ -651,7 +704,7 @@ header {
     margin-left: 0.3rem;
     font-size: 0.75rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(var(--on-rgb), 0.55);
 }
 
 .flow-variant {
@@ -659,7 +712,7 @@ header {
     margin-left: 0.35rem;
     padding: 0.05rem 0.35rem;
     border-radius: 5px;
-    background: rgba(242, 161, 58, 0.18);
+    background: rgba(var(--amber-rgb), 0.18);
     color: var(--amber);
     font-size: 0.58rem;
     font-weight: 700;
@@ -674,7 +727,7 @@ header {
     font-style: normal;
     font-size: 0.7rem;
     font-weight: 400;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--on-rgb), 0.5);
 }
 
 .flow-meal-num {
@@ -688,7 +741,7 @@ header {
 .flow-meal-num small {
     font-size: 0.68rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--on-rgb), 0.5);
     margin-left: 0.2rem;
 }
 
@@ -697,13 +750,13 @@ header {
     font-style: normal;
     font-size: 0.68rem;
     font-weight: 400;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--on-rgb), 0.5);
 }
 
 .flow-total {
     margin: 0.6rem 0.75rem 0;
     padding-top: 0.85rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(var(--on-rgb), 0.12);
     animation: flowRise 0.6s ease both;
     animation-delay: 2s;
 }
@@ -719,11 +772,11 @@ header {
 
 .flow-total-sum {
     font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--on-rgb), 0.65);
 }
 
 .flow-total-sum b {
-    color: white;
+    color: rgb(var(--on-rgb));
     font-weight: 600;
 }
 
@@ -734,8 +787,8 @@ header {
     flex: none;
     padding: 0.25rem 0.6rem;
     border-radius: 999px;
-    background: rgba(242, 161, 58, 0.16);
-    border: 1px solid rgba(242, 161, 58, 0.4);
+    background: rgba(var(--amber-rgb), 0.16);
+    border: 1px solid rgba(var(--amber-rgb), 0.4);
     color: var(--amber);
     font-size: 0.7rem;
     font-weight: 700;
@@ -752,7 +805,7 @@ header {
     height: 5px;
     margin-bottom: 0.3rem;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(var(--on-rgb), 0.12);
     overflow: hidden;
 }
 
@@ -781,7 +834,7 @@ header {
 .flow-bars em {
     font-style: normal;
     font-size: 0.66rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--on-rgb), 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -804,9 +857,9 @@ header {
     position: relative;
     padding: 7rem 0 5rem;
     background:
-        radial-gradient(90% 120% at 15% 0%, #241c16 0%, var(--ink) 60%),
+        radial-gradient(90% 120% at 15% 0%, var(--ink-2) 0%, var(--ink) 60%),
         var(--ink);
-    color: white;
+    color: rgb(var(--on-rgb));
     overflow: hidden;
 }
 
@@ -815,8 +868,8 @@ header {
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+        linear-gradient(rgba(var(--on-rgb), 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--on-rgb), 0.028) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(80% 70% at 50% 30%, black, transparent 75%);
     -webkit-mask-image: radial-gradient(80% 70% at 50% 30%, black, transparent 75%);
@@ -839,13 +892,15 @@ header {
     padding: 0.4rem 0.9rem;
     margin-bottom: 1.25rem;
     border-radius: 999px;
-    background: rgba(255, 90, 54, 0.14);
-    border: 1px solid rgba(255, 90, 54, 0.35);
-    color: #ffb9a4;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    background: rgba(var(--primary-rgb), 0.14);
+    border: 1px solid rgba(var(--primary-rgb), 0.35);
+    color: var(--primary-text);
+    font-size: var(--fs-caps);
+    font-weight: 600;
+    letter-spacing: var(--track-caps);
     text-transform: uppercase;
+    font-family: var(--body);
+    line-height: 1.25;
 }
 
 /* The pain line — same display face and size as the killer line so they
@@ -853,24 +908,23 @@ header {
    old, discarded way of doing things. The killer line then lands in full
    brand color as the answer.
 
-   Color is rgba(white), not var(--ink): this section sits in the
-   permanently inverted list (.engine, see the theme block below), which
-   flips near-black to near-white. rgba(white) is the convention the
-   rest of .engine already uses so it inverts the other way — landing as
-   dark ink on the light background. */
+   Color is rgba(var(--on-rgb)), not var(--ink): .engine is a light band
+   (see "Light bands" at the end of this file), where --on-rgb is navy and
+   --ink is cream, so this lands as navy ink on the cream background. */
 .engine-pain {
     font-family: var(--display);
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 600;
-    line-height: 1.15;
-    color: rgba(255, 255, 255, 0.92);
+    font-size: var(--fs-headline);
+    font-weight: 400;
+    line-height: 1.2;
+    color: rgba(var(--on-rgb), 0.92);
     text-decoration: line-through;
     text-decoration-thickness: 0.05em;
     margin: 0 0 0.5rem;
+    letter-spacing: var(--track-headline);
 }
 
 .engine .section-title {
-    color: var(--primary);
+    color: var(--primary-display);
 }
 
 /* Section title is already brand-colored end to end (see .engine
@@ -882,17 +936,17 @@ header {
 }
 
 .engine .section-description {
-    color: rgba(255, 255, 255, 0.74);
+    color: rgba(var(--on-rgb), 0.74);
 }
 
 /* Retention moments — a few short, illustrative lines folded into the
-   mechanism section rather than a separate section. Plain rgba(white)
-   values, same as the rest of .engine, so the section's permanent
-   invert (see the theme block below) handles it without extra rules. */
+   mechanism section rather than a separate section. Plain
+   rgba(var(--on-rgb)) values, same as the rest of .engine, so the light
+   band tokens (see "Light bands" below) handle it without extra rules. */
 .engine-retention {
     margin-top: 3.5rem;
     padding-top: 2.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(var(--on-rgb), 0.1);
     text-align: center;
 }
 
@@ -901,7 +955,7 @@ header {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(var(--on-rgb), 0.6);
     margin-bottom: 1.5rem;
 }
 
@@ -917,7 +971,7 @@ header {
 .engine-retention-list li {
     font-size: 0.92rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.74);
+    color: rgba(var(--on-rgb), 0.74);
     text-align: left;
 }
 
@@ -927,7 +981,7 @@ header {
 }
 
 .engine-retention-list b {
-    color: white;
+    color: rgb(var(--on-rgb));
     font-weight: 600;
 }
 
@@ -946,8 +1000,8 @@ header {
     width: 1px;
     background: linear-gradient(180deg,
             transparent,
-            rgba(255, 255, 255, 0.14) 12%,
-            rgba(255, 255, 255, 0.14) 88%,
+            rgba(var(--on-rgb), 0.14) 12%,
+            rgba(var(--on-rgb), 0.14) 88%,
             transparent);
 }
 
@@ -971,7 +1025,7 @@ header {
     margin: -4px 0 0 -4px;
     border-radius: 50%;
     background: var(--primary);
-    box-shadow: 0 0 0 5px rgba(255, 90, 54, 0.14);
+    box-shadow: 0 0 0 5px rgba(var(--primary-rgb), 0.14);
 }
 
 .eng-stage:nth-child(even) .eng-copy {
@@ -991,11 +1045,13 @@ header {
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 0.9rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    font-size: var(--fs-caps);
+    font-weight: 600;
+    letter-spacing: var(--track-caps);
     text-transform: uppercase;
     color: var(--amber);
+    font-family: var(--body);
+    line-height: 1.25;
 }
 
 .eng-step i {
@@ -1004,29 +1060,29 @@ header {
     width: 30px;
     height: 30px;
     border-radius: 9px;
-    background: linear-gradient(140deg, rgba(255, 90, 54, 0.9), rgba(242, 161, 58, 0.75));
-    color: white;
+    background: linear-gradient(140deg, rgba(var(--primary-rgb), 0.9), rgba(var(--amber-rgb), 0.75));
+    color: rgb(var(--on-rgb));
     font-size: 0.8rem;
-    box-shadow: 0 8px 20px rgba(255, 90, 54, 0.28);
+    box-shadow: 0 8px 20px rgba(var(--primary-rgb), 0.28);
 }
 
 .eng-copy h3 {
     font-family: var(--display);
-    font-size: 1.75rem;
-    font-weight: 600;
-    line-height: 1.2;
+    font-size: clamp(var(--fs-title-l), 1rem + 0.9vw, 1.75rem);
+    font-weight: 400;
+    line-height: 1.23;
     margin-bottom: 0.7rem;
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 .eng-copy p {
     font-size: 0.97rem;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(var(--on-rgb), 0.6);
 }
 
 .eng-copy em {
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(var(--on-rgb), 0.9);
     font-style: italic;
 }
 
@@ -1034,8 +1090,8 @@ header {
 .eng-panel {
     padding: 1.1rem 1.3rem 1.35rem;
     border-radius: var(--radius);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(var(--on-rgb), 0.12);
+    background: linear-gradient(180deg, rgba(var(--on-rgb), 0.06), rgba(var(--on-rgb), 0.02));
     box-shadow: 0 26px 60px rgba(0, 0, 0, 0.4);
 }
 
@@ -1049,12 +1105,12 @@ header {
     gap: 0.55rem;
     padding-bottom: 0.8rem;
     margin-bottom: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    border-bottom: 1px solid rgba(var(--on-rgb), 0.09);
     font-size: 0.67rem;
     font-weight: 600;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(var(--on-rgb), 0.42);
 }
 
 .eng-panel-head em {
@@ -1077,12 +1133,12 @@ header {
 
 @keyframes engPulse {
     0% {
-        box-shadow: 0 0 0 0 rgba(255, 90, 54, 0.55);
+        box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.55);
     }
 
     70%,
     100% {
-        box-shadow: 0 0 0 7px rgba(255, 90, 54, 0);
+        box-shadow: 0 0 0 7px rgba(var(--primary-rgb), 0);
     }
 }
 
@@ -1090,7 +1146,7 @@ header {
     margin: 0.7rem 0;
     text-align: center;
     font-size: 0.68rem;
-    color: rgba(255, 255, 255, 0.28);
+    color: rgba(var(--on-rgb), 0.28);
 }
 
 /* 01 — metabolic model. Plain text, not chips — this is a readout of the
@@ -1100,17 +1156,17 @@ header {
     display: flex;
     flex-wrap: wrap;
     font-size: 0.74rem;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(var(--on-rgb), 0.55);
 }
 
 .eng-inputs span {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(var(--on-rgb), 0.8);
 }
 
 .eng-inputs span+span::before {
     content: "·";
     margin: 0 0.5rem;
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(var(--on-rgb), 0.3);
 }
 
 .eng-readout {
@@ -1122,16 +1178,16 @@ header {
 
 .eng-readout b {
     font-family: var(--display);
-    font-size: 2.5rem;
-    font-weight: 600;
-    line-height: 1;
-    color: white;
-    letter-spacing: -0.02em;
+    font-size: 2.375rem;
+    font-weight: 400;
+    line-height: 1.05;
+    color: rgb(var(--on-rgb));
+    letter-spacing: var(--track-display);
 }
 
 .eng-readout small {
     font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--on-rgb), 0.45);
 }
 
 .eng-macros {
@@ -1146,14 +1202,14 @@ header {
     align-items: center;
     gap: 0.7rem;
     font-size: 0.76rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--on-rgb), 0.5);
 }
 
 .eng-macros i {
     display: block;
     height: 5px;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(var(--on-rgb), 0.1);
     overflow: hidden;
 }
 
@@ -1170,7 +1226,7 @@ header {
 .eng-macros b {
     text-align: right;
     font-weight: 600;
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 /* 02 — menu structuring */
@@ -1180,13 +1236,13 @@ header {
     gap: 0.55rem;
     padding: 0.7rem 0.85rem;
     border-radius: var(--radius-sm);
-    border: 1px dashed rgba(255, 255, 255, 0.18);
+    border: 1px dashed rgba(var(--on-rgb), 0.18);
     font-size: 0.84rem;
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 .eng-raw i {
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(var(--on-rgb), 0.35);
     font-size: 0.8rem;
 }
 
@@ -1195,7 +1251,7 @@ header {
     font-style: normal;
     font-size: 0.72rem;
     white-space: nowrap;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--on-rgb), 0.45);
 }
 
 .eng-tags {
@@ -1214,7 +1270,7 @@ header {
 .eng-tags span {
     padding: 0.2rem 0.55rem;
     border-radius: 6px;
-    background: rgba(242, 161, 58, 0.14);
+    background: rgba(var(--amber-rgb), 0.14);
     color: var(--amber);
     font-size: 0.65rem;
     font-weight: 700;
@@ -1223,8 +1279,8 @@ header {
 }
 
 .eng-tags span+span {
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(255, 255, 255, 0.55);
+    background: rgba(var(--on-rgb), 0.06);
+    color: rgba(var(--on-rgb), 0.55);
 }
 
 .eng-table {
@@ -1240,7 +1296,7 @@ header {
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.32);
+    color: rgba(var(--on-rgb), 0.32);
 }
 
 .eng-table th:first-child,
@@ -1251,12 +1307,12 @@ header {
 .eng-table td {
     padding: 0.42rem 0;
     text-align: right;
-    color: rgba(255, 255, 255, 0.85);
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    color: rgba(var(--on-rgb), 0.85);
+    border-top: 1px solid rgba(var(--on-rgb), 0.07);
 }
 
 .eng-table td:first-child {
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(var(--on-rgb), 0.55);
 }
 
 /* 03 — solver trace */
@@ -1272,7 +1328,7 @@ header {
     align-items: center;
     gap: 0.7rem;
     font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--on-rgb), 0.45);
     opacity: 0;
     animation: engTraceIn 0.35s ease both;
     animation-delay: calc(var(--i, 0) * 0.32s);
@@ -1294,7 +1350,7 @@ header {
     display: block;
     height: 6px;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.09);
+    background: rgba(var(--on-rgb), 0.09);
     overflow: hidden;
 }
 
@@ -1304,13 +1360,13 @@ header {
     width: var(--fill);
     height: 100%;
     border-radius: 4px;
-    background: linear-gradient(90deg, rgba(255, 90, 54, 0.55), rgba(242, 161, 58, 0.55));
+    background: linear-gradient(90deg, rgba(var(--primary-rgb), 0.55), rgba(var(--amber-rgb), 0.55));
 }
 
 .eng-trace b {
     text-align: right;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(var(--on-rgb), 0.7);
 }
 
 .eng-trace .is-best i::after {
@@ -1319,7 +1375,7 @@ header {
 
 .eng-trace .is-best b,
 .eng-trace .is-best span {
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 .eng-panel-foot {
@@ -1328,13 +1384,13 @@ header {
     gap: 0.75rem;
     margin-top: 1rem;
     padding-top: 0.8rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    border-top: 1px solid rgba(var(--on-rgb), 0.09);
     font-size: 0.73rem;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--on-rgb), 0.45);
 }
 
 .eng-panel-foot b {
-    color: white;
+    color: rgb(var(--on-rgb));
     font-weight: 600;
 }
 
@@ -1362,14 +1418,14 @@ header {
     gap: 0.6rem;
     height: 2.5rem;
     font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(var(--on-rgb), 0.75);
     transform: translateY(calc(var(--row) * 2.5rem));
     transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .eng-rank li>span:first-child {
     font-size: 0.7rem;
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(var(--on-rgb), 0.3);
 }
 
 .eng-rank .dish {
@@ -1383,7 +1439,7 @@ header {
     display: block;
     height: 5px;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(var(--on-rgb), 0.1);
     overflow: hidden;
 }
 
@@ -1406,12 +1462,12 @@ header {
 }
 
 .eng-rank .sig.up {
-    color: #7fd48a;
+    color: var(--primary-text);
     opacity: 1;
 }
 
 .eng-rank .sig.down {
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(var(--on-rgb), 0.35);
     opacity: 1;
 }
 
@@ -1428,24 +1484,24 @@ header {
     gap: 0.6rem;
     padding: 0.7rem 0.85rem;
     border-radius: var(--radius-sm);
-    border: 1px dashed rgba(255, 255, 255, 0.18);
+    border: 1px dashed rgba(var(--on-rgb), 0.18);
 }
 
 .eng-fb-meal-name {
     font-size: 0.84rem;
     font-weight: 600;
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 .eng-fb-meal-macros {
     flex: none;
     font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--on-rgb), 0.45);
 }
 
 .eng-fb-prompt {
     font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(var(--on-rgb), 0.55);
 }
 
 .eng-fb-btns {
@@ -1457,9 +1513,9 @@ header {
 .eng-fb-btn {
     padding: 0.42rem 0.8rem;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.04);
-    color: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(var(--on-rgb), 0.14);
+    background: rgba(var(--on-rgb), 0.04);
+    color: rgba(var(--on-rgb), 0.65);
     font-size: 0.74rem;
     font-weight: 600;
     cursor: default;
@@ -1470,13 +1526,13 @@ header {
 }
 
 .eng-fb-btn.is-active {
-    border-color: rgba(255, 90, 54, 0.5);
-    background: rgba(255, 90, 54, 0.14);
-    color: white;
+    border-color: rgba(var(--primary-rgb), 0.5);
+    background: rgba(var(--primary-rgb), 0.14);
+    color: rgb(var(--on-rgb));
 }
 
 .eng-fb-btn--muted {
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(var(--on-rgb), 0.4);
 }
 
 .eng-chips {
@@ -1488,16 +1544,16 @@ header {
 .eng-chips span {
     padding: 0.22rem 0.6rem;
     border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.03);
-    color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(var(--on-rgb), 0.1);
+    background: rgba(var(--on-rgb), 0.03);
+    color: rgba(var(--on-rgb), 0.5);
     font-size: 0.68rem;
     font-weight: 600;
 }
 
 .eng-chips span.is-active {
-    border-color: rgba(242, 161, 58, 0.45);
-    background: rgba(242, 161, 58, 0.14);
+    border-color: rgba(var(--amber-rgb), 0.45);
+    background: rgba(var(--amber-rgb), 0.14);
     color: var(--amber);
 }
 
@@ -1506,27 +1562,27 @@ header {
     gap: 0.55rem;
     padding: 0.75rem 0.9rem;
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(var(--on-rgb), 0.05);
+    border: 1px solid rgba(var(--on-rgb), 0.1);
 }
 
 .eng-fb-input i {
     flex: none;
     margin-top: 0.15rem;
     font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(var(--on-rgb), 0.3);
 }
 
 .eng-fb-input p {
     font-size: 0.8rem;
     font-style: italic;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(var(--on-rgb), 0.75);
 }
 
 .eng-understood {
     padding-top: 0.85rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    border-top: 1px solid rgba(var(--on-rgb), 0.09);
 }
 
 .eng-understood-label {
@@ -1536,7 +1592,7 @@ header {
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(var(--on-rgb), 0.42);
 }
 
 .eng-understood ul {
@@ -1548,7 +1604,7 @@ header {
 .eng-understood li {
     font-size: 0.78rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(var(--on-rgb), 0.75);
 }
 
 .eng-understood li i {
@@ -1561,12 +1617,12 @@ header {
     border-radius: var(--radius-sm);
     border: none;
     background: linear-gradient(140deg, var(--primary), var(--amber));
-    color: white;
+    color: rgb(var(--on-rgb));
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.01em;
     cursor: default;
-    box-shadow: 0 12px 28px rgba(255, 90, 54, 0.28);
+    box-shadow: 0 12px 28px rgba(var(--primary-rgb), 0.28);
 }
 
 /* 04 — result of feedback */
@@ -1574,7 +1630,7 @@ header {
     margin-top: -0.3rem;
     margin-bottom: 0.9rem;
     font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(var(--on-rgb), 0.4);
 }
 
 .eng-changes {
@@ -1589,7 +1645,7 @@ header {
     gap: 0.65rem;
     font-size: 0.82rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(var(--on-rgb), 0.8);
 }
 
 .eng-changes li i {
@@ -1600,11 +1656,11 @@ header {
 }
 
 .eng-changes li.is-muted {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--on-rgb), 0.5);
 }
 
 .eng-changes li.is-muted i {
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(var(--on-rgb), 0.35);
 }
 
 .eng-changes li span {
@@ -1615,7 +1671,7 @@ header {
 
 .eng-changes li small {
     font-size: 0.7rem;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(var(--on-rgb), 0.4);
 }
 
 .eng-changes-foot {
@@ -1623,15 +1679,15 @@ header {
 }
 
 .eng-changes-foot b {
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 .eng-review-btn {
     padding: 0.4rem 0.85rem;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(var(--on-rgb), 0.16);
     background: transparent;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--on-rgb), 0.65);
     font-size: 0.72rem;
     font-weight: 600;
     cursor: default;
@@ -1688,7 +1744,7 @@ header {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(250, 246, 241, 0.6);
+    background: rgba(var(--paper-rgb), 0.6);
 }
 
 .about .container {
@@ -1700,7 +1756,7 @@ header {
     max-width: 760px;
     margin: 0 auto 3.5rem;
     padding: 2rem 2.5rem;
-    background: rgba(250, 246, 241, 0.85);
+    background: rgba(var(--paper-rgb), 0.85);
     backdrop-filter: blur(6px);
     border-radius: var(--radius);
     box-shadow: var(--shadow-soft);
@@ -1712,12 +1768,13 @@ header {
 
 .section-title {
     font-family: var(--display);
-    font-size: 2.75rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: var(--fs-headline);
+    font-weight: 400;
+    letter-spacing: var(--track-headline);
     margin-bottom: 1rem;
     text-align: center;
     color: var(--ink);
+    line-height: 1.2;
 }
 
 .section-description {
@@ -1725,7 +1782,8 @@ header {
     margin: 0 auto 3.5rem;
     text-align: center;
     color: var(--gray);
-    font-size: 1.1rem;
+    font-size: 1.125rem;
+    line-height: 1.55;
 }
 
 .about-photo {
@@ -1744,7 +1802,7 @@ header {
 
 .about-photo figcaption {
     padding: 0.9rem 1.25rem;
-    background: white;
+    background: var(--card);
     color: var(--gray);
     font-size: 0.9rem;
     text-align: center;
@@ -1772,13 +1830,14 @@ header {
 }
 
 .trust-strip-title {
-    font-family: var(--display);
+    font-family: var(--body);
     font-weight: 600;
-    font-size: 0.95rem;
-    letter-spacing: 0.02em;
+    font-size: var(--fs-caps);
+    letter-spacing: var(--track-caps);
     color: var(--gray);
     text-transform: uppercase;
     margin-bottom: 1.25rem;
+    line-height: 1.25;
 }
 
 .trust-strip-grid {
@@ -1798,7 +1857,7 @@ header {
 }
 
 .trust-strip-item i {
-    color: var(--amber);
+    color: var(--primary);
     font-size: 1rem;
 }
 
@@ -1831,7 +1890,7 @@ header {
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow-soft);
-    background: white;
+    background: var(--card);
 }
 
 .local-grid img {
@@ -1848,7 +1907,7 @@ header {
     gap: 1rem;
     height: 240px;
     padding: 1.5rem;
-    background: var(--paper-2, #f4efe8);
+    background: var(--paper-2);
 }
 
 .network-kitchens {
@@ -1870,7 +1929,7 @@ header {
     padding: 0.55rem 1rem;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: white;
+    background: var(--card);
     color: var(--ink);
     font-size: 0.82rem;
     font-weight: 600;
@@ -1879,7 +1938,7 @@ header {
 }
 
 .network-arrow {
-    color: var(--amber);
+    color: var(--primary);
     font-size: 0.95rem;
     flex: 0 0 auto;
     line-height: 1;
@@ -1908,8 +1967,9 @@ header {
     margin: 0 0 0.5rem;
     color: var(--ink);
     font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.1rem;
+    font-weight: 400;
+    font-size: var(--fs-title-m);
+    line-height: 1.22;
 }
 
 .local-grid figcaption p {
@@ -1927,7 +1987,7 @@ header {
 }
 
 .value-card {
-    background: white;
+    background: var(--card);
     padding: 2.5rem 2rem;
     border-radius: var(--radius);
     border: 1px solid var(--line);
@@ -1959,8 +2019,9 @@ header {
     margin-bottom: 0.75rem;
     color: var(--ink);
     font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.3rem;
+    font-weight: 400;
+    font-size: var(--fs-title-l);
+    line-height: 1.23;
 }
 
 .value-card p {
@@ -2013,7 +2074,7 @@ header {
 .plan-card {
     max-width: 780px;
     margin: 0 auto 3.5rem;
-    background: var(--white);
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: var(--shadow-lift);
@@ -2026,12 +2087,13 @@ header {
 }
 
 .plan-card-kicker {
-    font-family: var(--display);
-    font-size: 0.95rem;
+    font-family: var(--body);
+    font-size: var(--fs-caps);
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: var(--track-caps);
     text-transform: uppercase;
     color: var(--amber);
+    line-height: 1.25;
 }
 
 .plan-card-body {
@@ -2069,9 +2131,10 @@ header {
 
 .plan-stat-value {
     font-family: var(--display);
-    font-size: 1.6rem;
-    font-weight: 600;
+    font-size: var(--fs-title-l);
+    font-weight: 400;
     color: var(--ink);
+    line-height: 1.23;
 }
 
 .plan-pill {
@@ -2080,9 +2143,9 @@ header {
     margin-top: 0.15rem;
     padding: 0.25rem 0.7rem;
     border-radius: 999px;
-    background: rgba(255, 90, 54, 0.1);
-    border: 1px solid rgba(255, 90, 54, 0.3);
-    color: var(--primary-dark);
+    background: rgba(var(--primary-rgb), 0.1);
+    border: 1px solid rgba(var(--primary-rgb), 0.3);
+    color: var(--primary-text);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -2136,8 +2199,8 @@ header {
 
 .plan-ring-value {
     font-family: var(--display);
-    font-size: 2rem;
-    font-weight: 600;
+    font-size: var(--fs-display-m);
+    font-weight: 400;
     color: var(--ink);
     line-height: 1;
 }
@@ -2277,8 +2340,8 @@ header {
    it's a reassurance line, not another headline. */
 .proof-bar {
     background: var(--ink);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--on-rgb), 0.08);
+    border-bottom: 1px solid rgba(var(--on-rgb), 0.08);
 }
 
 .proof-bar-inner {
@@ -2294,7 +2357,7 @@ header {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(var(--on-rgb), 0.75);
     font-size: 0.92rem;
     font-weight: 500;
     white-space: nowrap;
@@ -2348,9 +2411,9 @@ header {
     /* Glow sits at the bottom so the top edge matches where the engine
        section ends — no seam between the two dark blocks. */
     background:
-        radial-gradient(75% 85% at 78% 100%, #241c16 0%, var(--ink) 62%),
+        radial-gradient(75% 85% at 78% 100%, var(--ink-2) 0%, var(--ink) 62%),
         var(--ink);
-    color: white;
+    color: rgb(var(--on-rgb));
     overflow: hidden;
 }
 
@@ -2359,8 +2422,8 @@ header {
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+        linear-gradient(rgba(var(--on-rgb), 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--on-rgb), 0.028) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(75% 60% at 50% 40%, black, transparent 78%);
     -webkit-mask-image: radial-gradient(75% 60% at 50% 40%, black, transparent 78%);
@@ -2379,11 +2442,11 @@ header {
 }
 
 .app .section-title {
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 .app .section-description {
-    color: rgba(255, 255, 255, 0.74);
+    color: rgba(var(--on-rgb), 0.74);
 }
 
 .app-grid {
@@ -2403,10 +2466,10 @@ header {
     position: relative;
     padding: 8px;
     border-radius: 30px;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05));
+    background: linear-gradient(160deg, rgba(var(--on-rgb), 0.22), rgba(var(--on-rgb), 0.05));
     box-shadow:
         0 30px 60px rgba(0, 0, 0, 0.5),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        inset 0 0 0 1px rgba(var(--on-rgb), 0.08);
     transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -2429,7 +2492,7 @@ header {
     margin-top: 1.1rem;
     font-size: 0.9rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(var(--on-rgb), 0.75);
 }
 
 .app-story {
@@ -2437,15 +2500,16 @@ header {
     margin: 0.5rem auto 0;
     font-size: 0.85rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.58);
+    color: rgba(var(--on-rgb), 0.58);
 }
 
 .app-shot figcaption b {
     font-family: var(--display);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-size: var(--fs-title-s);
+    font-weight: 400;
+    letter-spacing: 0;
     color: var(--amber);
+    line-height: 1.25;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2473,7 +2537,7 @@ header {
     width: 40px;
     height: 40px;
     background: var(--primary);
-    color: white;
+    color: rgb(var(--on-rgb));
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -2496,11 +2560,11 @@ header {
 }
 
 .launch .section-title {
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 .launch .section-description {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(var(--on-rgb), 0.6);
     max-width: 560px;
     margin-left: auto;
     margin-right: auto;
@@ -2510,9 +2574,9 @@ header {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: white;
+    background: rgba(var(--on-rgb), 0.08);
+    border: 1px solid rgba(var(--on-rgb), 0.16);
+    color: rgb(var(--on-rgb));
     padding: 0.5rem 1.1rem;
     border-radius: 999px;
     font-weight: 600;
@@ -2538,21 +2602,21 @@ header {
     min-width: 240px;
     padding: 14px 18px;
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.06);
-    color: white;
+    border: 1px solid rgba(var(--on-rgb), 0.18);
+    background: rgba(var(--on-rgb), 0.06);
+    color: rgb(var(--on-rgb));
     font-family: inherit;
     font-size: 1rem;
 }
 
 .launch-form input[type="email"]::placeholder {
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--on-rgb), 0.45);
 }
 
 .launch-form input[type="email"]:focus {
     outline: none;
     border-color: var(--primary);
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(var(--on-rgb), 0.1);
 }
 
 .launch-form button {
@@ -2562,7 +2626,7 @@ header {
 .launch-note {
     margin-top: 1rem;
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(var(--on-rgb), 0.4);
 }
 
 .launch .form-status {
@@ -2573,18 +2637,18 @@ header {
 
 .launch .form-status.success {
     background-color: rgba(52, 211, 153, 0.15);
-    color: #6ee7b7;
+    color: #1d6b45;
     border-color: #34d399;
 }
 
 .launch .form-status.error {
     background-color: rgba(239, 68, 68, 0.15);
-    color: #fca5a5;
+    color: #a3161f;
     border-color: #ef4444;
 }
 
 .launch .form-status.loading {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(var(--on-rgb), 0.6);
 }
 
 /* Contact */
@@ -2654,7 +2718,7 @@ header {
     border: 1.5px solid var(--gray-light);
     border-radius: var(--radius-sm);
     font-family: inherit;
-    background: white;
+    background: var(--card);
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -2662,7 +2726,7 @@ header {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(255, 90, 54, 0.12);
+    box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.12);
 }
 
 .form-group textarea {
@@ -2721,7 +2785,7 @@ header {
 /* Footer */
 footer {
     background: var(--ink);
-    color: white;
+    color: rgb(var(--on-rgb));
     padding: 4rem 0 1.5rem;
 }
 
@@ -2735,8 +2799,9 @@ footer {
 .footer-column h3 {
     margin-bottom: 1rem;
     font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.3rem;
+    font-weight: 400;
+    font-size: var(--fs-title-m);
+    line-height: 1.22;
 }
 
 .footer-links {
@@ -2748,13 +2813,13 @@ footer {
 }
 
 .footer-links a {
-    color: rgba(255, 255, 255, 0.68);
+    color: rgba(var(--on-rgb), 0.68);
     text-decoration: none;
     transition: color 0.3s;
 }
 
 .footer-links a:hover {
-    color: white;
+    color: rgb(var(--on-rgb));
 }
 
 .social-links {
@@ -2769,8 +2834,8 @@ footer {
     justify-content: center;
     width: 40px;
     height: 40px;
-    background: rgba(255, 255, 255, 0.08);
-    color: white;
+    background: rgba(var(--on-rgb), 0.08);
+    color: rgb(var(--on-rgb));
     border-radius: 50%;
     transition: all 0.3s;
 }
@@ -2783,9 +2848,23 @@ footer {
 .copyright {
     text-align: center;
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--on-rgb), 0.12);
     font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(var(--on-rgb), 0.62);
+}
+
+.copyright a {
+    color: inherit;
+}
+
+.copyright a:hover {
+    color: var(--amber);
+}
+
+.footer-brand img {
+    display: block;
+    height: 30px;
+    width: auto;
 }
 
 /* Media Queries */
@@ -2830,7 +2909,7 @@ footer {
     }
 
     .hero-overlay {
-        background: linear-gradient(180deg, rgba(23, 19, 15, 0.3) 0%, rgba(23, 19, 15, 0.85) 100%);
+        background: linear-gradient(180deg, rgba(var(--ink-rgb), 0.3) 0%, rgba(var(--ink-rgb), 0.85) 100%);
     }
 
     .app-grid {
@@ -2923,7 +3002,7 @@ footer {
     }
 
     .eng-copy h3 {
-        font-size: 1.4rem;
+        font-size: var(--fs-title-l);
         margin-bottom: 0.4rem;
     }
 
@@ -2959,7 +3038,7 @@ footer {
     }
 
     .hero h1 {
-        font-size: 2.5rem;
+        font-size: var(--fs-display-l);
     }
 
     .hero p {
@@ -2985,7 +3064,7 @@ footer {
         top: 74px;
         left: 0;
         right: 0;
-        background: rgba(23, 19, 15, 0.97);
+        background: rgba(var(--ink-rgb), 0.97);
         backdrop-filter: blur(16px);
         flex-direction: column;
         gap: 0;
@@ -3002,7 +3081,7 @@ footer {
     .nav-links a {
         padding: 1rem 2rem;
         display: block;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(var(--on-rgb), 0.08);
     }
 
     .mobile-menu-btn {
@@ -3017,7 +3096,7 @@ footer {
     .success-message {
         text-align: center;
         padding: 30px;
-        background-color: white;
+        background-color: var(--card);
         border-radius: var(--radius);
         box-shadow: var(--shadow-soft);
         display: flex;
@@ -3058,16 +3137,17 @@ footer {
 }
 
 .investor h2 {
-    color: white;
+    color: rgb(var(--on-rgb));
     font-family: var(--display);
-    font-size: 2.25rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: var(--fs-headline);
+    font-weight: 400;
+    letter-spacing: var(--track-headline);
     margin-bottom: 0.75rem;
+    line-height: 1.2;
 }
 
 .investor p {
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(var(--on-rgb), 0.85);
     max-width: 500px;
     margin: 0 auto;
 }
@@ -3077,7 +3157,7 @@ footer {
     margin-top: 1.5rem;
     margin-inline: 0.5rem;
     background-color: var(--ink);
-    color: white;
+    color: rgb(var(--on-rgb));
     padding: 14px 30px;
     text-decoration: none;
     border-radius: 8px;
@@ -3088,7 +3168,7 @@ footer {
 
 .investor a:first-of-type {
     background-color: transparent;
-    border: 2px solid white;
+    border: 2px solid rgb(var(--on-rgb));
     box-shadow: none;
 }
 
@@ -3106,7 +3186,7 @@ footer {
 }
 
 .app-store-badges p {
-    color: rgba(255, 255, 255, 0.68);
+    color: rgba(var(--on-rgb), 0.68);
     margin-bottom: 1rem;
     font-weight: 500;
     font-size: 0.85rem;
@@ -3127,8 +3207,8 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: rgba(var(--on-rgb), 0.06);
+    border: 1px solid rgba(var(--on-rgb), 0.15);
     border-radius: var(--radius-sm);
     padding: 6px 10px;
     width: 170px;
@@ -3138,7 +3218,7 @@ footer {
 
 .store-badge:hover {
     transform: scale(1.05);
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(var(--on-rgb), 0.12);
 }
 
 .store-badge img {
@@ -3178,21 +3258,21 @@ footer .footer-column p a {
 }
 
 /* ============================================================
-   Theme — light mode only
+   Light bands
    ------------------------------------------------------------
    The page is authored with two families of section:
-     - "dark bands" (header, hero, engine, app, launch, footer) built
-       from white-on-ink glass at many opacity steps, plus the coral/
-       amber brand accent
-     - "paper" sections (about, contact, investor) already light
+     - "on-dark" bands (header, hero, proof bar, engine, app, launch)
+       built from light-on-ink glass at many opacity steps:
+       rgba(var(--on-rgb), a) over var(--ink)
+     - paper sections (about, trust, contact, investor) authored light
 
-   The dark bands are flipped to their light equivalent with a single
-   invert()+hue-rotate(180deg) pass: every white-on-dark opacity step
-   inverts to the same relative step of ink-on-paper, and
-   hue-rotate(180deg) brings the coral/amber accent back close to its
-   authored hue, so nothing there had to be hand-recolored. Real
-   photography/video/brand-badge images are counter-inverted with the
-   same filter so they keep natural color.
+   The on-dark bands render light by swapping their neutral tokens:
+   the foreground becomes navy and the ink surfaces become cream, so
+   every glass/opacity step lands on the same relative step of
+   navy-on-cream. The brand orange is left alone, so it stays exactly
+   #de6f0c; small orange text uses --primary-text. Remove a selector
+   from this list to show that band in navy instead (the footer is
+   navy on purpose, as the brand's anchor colour).
    ============================================================ */
 header,
 .hero,
@@ -3200,46 +3280,47 @@ header,
 .engine,
 .app,
 .launch,
-footer {
-    filter: invert(1) hue-rotate(180deg);
+.p-hero {
+    --on-rgb: 35, 64, 84;
+    --ink: var(--cream);
+    --ink-rgb: 241, 235, 222;
+    --ink-2: #ebe3d3;
+    --ink-3: #f6f1e7;
+    --amber: var(--primary-text);
+    --amber-rgb: 168, 82, 6;
 }
 
-/* Counter-invert real images/video inside those bands so they keep
-   natural color instead of the inverted, hue-shifted palette. Solid
-   brand buttons (not the ghost/outline variant, which is meant to
-   invert so its white-on-dark outline becomes dark-on-light) are
-   counter-inverted too, so "Get Notified" etc. stay the same coral
-   fill with white text everywhere on the page. */
-.hero-video,
-.store-badge img,
-.app-phone img,
-.btn:not(.btn-outline) {
-    filter: invert(1) hue-rotate(180deg);
+/* Header: cream bar, navy wordmark, hairline instead of a heavy shadow. */
+header {
+    background-color: rgba(241, 235, 222, 0.94);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
 }
 
-/* The hero stat card is translucent dark glass designed to sit on the
-   dark video — a good chunk of the backdrop shows through it on
-   purpose. Inverted, that same translucency sits on a now-bright
-   photo and washes out to near-illegible. Counter-invert it too, so
-   it stays the same dark glass card with white text — a fixed "UI
-   preview" floating over the photo, the same role the phone
-   screenshots play in the App section below.
+/* The hero's live-plan cards stay navy glass: a fixed "UI preview" floating over the
+   photo, the same role the phone screenshots play in the App section. Restore the
+   on-dark tokens inside them. */
+.flow-card,
+.flow-chips span {
+    --on-rgb: 241, 235, 222;
+    --ink: var(--navy);
+    --ink-rgb: 35, 64, 84;
+    --ink-2: #1c3546;
+    --ink-3: #2c4d63;
+    --amber: #f3a45e;
+    --amber-rgb: 243, 164, 94;
+}
 
-   backdrop-filter doesn't survive that counter-invert: once an
-   ancestor (.hero) has its own `filter`, a descendant's
-   backdrop-filter stops sampling the real page behind it in most
-   browsers, so the blur/tint collapses to almost nothing. Swap it
-   for a solid-enough background here so the card doesn't depend on
-   backdrop sampling at all. */
 .flow-card {
-    filter: invert(1) hue-rotate(180deg);
-    background: linear-gradient(180deg, rgba(23, 19, 15, 0.86), rgba(23, 19, 15, 0.78));
+    background: linear-gradient(180deg, rgba(35, 64, 84, 0.95), rgba(28, 53, 70, 0.92));
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
 
 .flow-chips span {
-    background: rgba(23, 19, 15, 0.8);
+    background: rgba(35, 64, 84, 0.9);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }

@@ -3,36 +3,41 @@
        Every other value is derived from those three, as in the app's theme/tokens.ts. */
     --navy: #234054;
     --orange: #de6f0c;
-    --cream: #f1ebde;
 
     /* Orange is the one accent: fills, icons, rules, buttons. */
     --primary: var(--orange);
     --primary-rgb: 222, 111, 12;
     --primary-dark: #b95a06; /* hover / pressed */
-    /* Orange for words on cream: brand orange is 2.8:1 there, this is 4.6:1. */
+    /* Orange for small words on light surfaces. Brand orange is 3.3:1 on white: fine for
+       display sizes and fills, too faint for body text. This is 5.4:1. */
     --primary-text: #a85206;
-    /* Orange for large display words on cream (3.3:1, AA for large text). */
-    --primary-display: #c9640a;
     /* Orange for words and small marks on navy (5.3:1). */
     --amber: #f3a45e;
     --amber-rgb: 243, 164, 94;
 
     /* Ink is navy. The page is authored as "on-dark" bands (header, hero, engine…) with
        light text in rgba(var(--on-rgb), a) over var(--ink); see "Light bands" at the end
-       of this file for how those bands render on cream. */
+       of this file for how those bands render light. */
     --ink: var(--navy);
     --ink-rgb: 35, 64, 84;
     --ink-2: #1c3546;
     --ink-3: #2c4d63;
-    --on-rgb: 241, 235, 222; /* cream: text and glass on navy */
+    --on-rgb: 241, 235, 222; /* brand cream #f1ebde: text and glass on navy */
 
-    /* Surfaces: cream paper, a deeper cream for alternating bands, a lighter one for cards. */
-    --paper: var(--cream);
-    --paper-rgb: 241, 235, 222;
-    --paper-2: #e8e0cf;
-    --card: #f8f4eb;
+    /* Light surfaces: white page, pale-cream alternating sections, white cards. These four
+       drive every light surface, including the light bands (see the end of this file).
+       Text on navy stays cream (--on-rgb), a brand colour in its own right. */
+    --bg: #ffffff;          /* page */
+    --bg-rgb: 255, 255, 255;
+    --bg-2: #f5f2ec;        /* alternating sections, wells: a pale cream */
+    --bg-card: #ffffff;     /* cards and inputs, set apart by --shadow-soft */
+
+    --paper: var(--bg);
+    --paper-rgb: var(--bg-rgb);
+    --paper-2: var(--bg-2);
+    --card: var(--bg-card);
     --white: #ffffff;
-    --gray: #5d6b75; /* muted text, 4.6:1 on paper */
+    --gray: #5d6b75; /* muted text, 5.5:1 on white, 4.9:1 on --bg-2 */
     --gray-light: #d9d0bf;
     --line: rgba(35, 64, 84, 0.12);
 
@@ -64,8 +69,6 @@
     --fs-caps: 0.875rem;      /* eyebrows; sheet 16/20 semibold caps, 1.9px */
     --fs-body-l: 1rem;        /* 16/20 paragraphs, list rows */
     --fs-body-m: 0.875rem;    /* 14/18 caps step names */
-    --fs-label: 0.75rem;      /* 12/15 captions, supporting text */
-    --fs-field: 0.875rem;     /* 14/18 field headers */
     --track-display: -0.032em;
     --track-headline: -0.012em;
     --track-caps: 0.12em;
@@ -135,11 +138,6 @@ body {
     transform: translateY(-3px);
     background: var(--primary-dark);
     box-shadow: 0 25px 45px rgba(var(--primary-rgb), 0.38);
-}
-
-.btn-secondary {
-    background: var(--navy);
-    box-shadow: 0 20px 50px rgba(var(--amber-rgb), 0.28);
 }
 
 .btn-outline {
@@ -362,7 +360,7 @@ header {
 }
 
 .hero-highlight {
-    color: var(--primary-display);
+    color: var(--primary);
     font-style: italic;
 }
 
@@ -910,7 +908,7 @@ header {
 
    Color is rgba(var(--on-rgb)), not var(--ink): .engine is a light band
    (see "Light bands" at the end of this file), where --on-rgb is navy and
-   --ink is cream, so this lands as navy ink on the cream background. */
+   --ink is the page background, so this lands as navy ink on white. */
 .engine-pain {
     font-family: var(--display);
     font-size: var(--fs-headline);
@@ -924,7 +922,7 @@ header {
 }
 
 .engine .section-title {
-    color: var(--primary-display);
+    color: var(--primary);
 }
 
 /* Section title is already brand-colored end to end (see .engine
@@ -2403,8 +2401,8 @@ header {
     background: var(--paper-2);
 }
 
-/* Inside the app — dark, so it reads as one product block with the hero and
-   the engine, and so the cream app UI pops off the page. */
+/* Inside the app — authored dark like the hero and engine (rendered light, see
+   "Light bands"), so the three read as one product block. */
 .app {
     position: relative;
     padding: 4.5rem 0 7rem;
@@ -3267,9 +3265,9 @@ footer .footer-column p a {
      - paper sections (about, trust, contact, investor) authored light
 
    The on-dark bands render light by swapping their neutral tokens:
-   the foreground becomes navy and the ink surfaces become cream, so
-   every glass/opacity step lands on the same relative step of
-   navy-on-cream. The brand orange is left alone, so it stays exactly
+   the foreground becomes navy and the ink surfaces become the page
+   background (--bg), so every glass/opacity step lands on the same
+   relative step of navy-on-white. The brand orange is left alone, so it stays exactly
    #de6f0c; small orange text uses --primary-text. Remove a selector
    from this list to show that band in navy instead (the footer is
    navy on purpose, as the brand's anchor colour).
@@ -3282,17 +3280,17 @@ header,
 .launch,
 .p-hero {
     --on-rgb: 35, 64, 84;
-    --ink: var(--cream);
-    --ink-rgb: 241, 235, 222;
-    --ink-2: #ebe3d3;
-    --ink-3: #f6f1e7;
+    --ink: var(--bg);
+    --ink-rgb: var(--bg-rgb);
+    --ink-2: color-mix(in srgb, var(--bg) 55%, var(--bg-2));
+    --ink-3: color-mix(in srgb, var(--bg) 50%, var(--bg-card));
     --amber: var(--primary-text);
     --amber-rgb: 168, 82, 6;
 }
 
-/* Header: cream bar, navy wordmark, hairline instead of a heavy shadow. */
+/* Header: white bar, navy wordmark, hairline instead of a heavy shadow. */
 header {
-    background-color: rgba(241, 235, 222, 0.94);
+    background-color: rgba(var(--bg-rgb), 0.94);
     backdrop-filter: saturate(140%) blur(10px);
     -webkit-backdrop-filter: saturate(140%) blur(10px);
     border-bottom: 1px solid var(--line);

@@ -4,8 +4,8 @@
   "description": "Personalized nutrition, cooked fresh by trusted Toronto kitchens.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f1ebde",
-  "theme_color": "#f1ebde",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     { "src": "/assets/android-icon-36x36.png", "sizes": "36x36", "type": "image/png" },
     { "src": "/assets/android-icon-48x48.png", "sizes": "48x48", "type": "image/png" },

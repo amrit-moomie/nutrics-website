@@ -1,5 +1,12 @@
 /*
- * /waitlist — sends name + email to a HubSpot form as a website lead.
+ * Waitlist signup — sends name + email to a HubSpot form as a website lead.
+ * Used by /waitlist and by the homepage "Join the first 150" section, so both land on the
+ * same HubSpot form with the same lead marking.
+ *
+ * Markup: <form data-waitlist data-status="ID" data-done="ID"> holding inputs named
+ * name, email and website (the hidden spam trap) and a submit button. data-status names the
+ * status line; data-done names the element shown in place of the form after signing up
+ * (its [data-waitlist-title] gets the person's first name).
  *
  * Uses HubSpot's public Forms submission API (no key on the page; the portal and form IDs
  * are public identifiers). Two rules of that API shape this file:
@@ -16,88 +23,90 @@
       lead_source: "website",
     },
   };
-
-  var form = document.getElementById("waitlistForm");
-  if (!form) return;
-  var nameInput = document.getElementById("waitlistName");
-  var emailInput = document.getElementById("waitlistEmail");
-  var trap = document.getElementById("waitlistWebsite");
-  var button = document.getElementById("waitlistSubmit");
-  var status = document.getElementById("waitlistStatus");
-  var done = document.getElementById("waitlistDone");
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-  function show(kind, text) {
-    status.className = "form-status" + (kind ? " " + kind : "");
-    status.textContent = text || "";
-  }
-
-  function finish(firstName) {
-    show("", "");
-    form.hidden = true;
-    done.hidden = false;
-    var title = document.getElementById("waitlistDoneTitle");
-    if (firstName) title.textContent = "You're on the list, " + firstName;
-    title.focus();
-  }
 
   function cookie(name) {
     var m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
     return m ? decodeURIComponent(m[1]) : "";
   }
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var name = nameInput.value.trim().replace(/\s+/g, " ");
-    var email = emailInput.value.trim();
+  function bind(form) {
+    var nameInput = form.elements.namedItem("name");
+    var emailInput = form.elements.namedItem("email");
+    var trap = form.elements.namedItem("website");
+    var button = form.querySelector('[type="submit"]');
+    var status = document.getElementById(form.dataset.status);
+    var done = document.getElementById(form.dataset.done);
 
-    if (!name) { show("error", "Please enter your name."); nameInput.focus(); return; }
-    if (!EMAIL.test(email)) { show("error", "Please enter a valid email address."); emailInput.focus(); return; }
+    function show(kind, text) {
+      status.className = "form-status" + (kind ? " " + kind : "");
+      status.textContent = text || "";
+    }
 
-    var parts = name.split(" ");
-    var firstName = parts.shift();
-    // A bot filled the hidden field: look successful, send nothing.
-    if (trap.value) { finish(firstName); return; }
+    function finish(firstName) {
+      show("", "");
+      form.hidden = true;
+      done.hidden = false;
+      var title = done.querySelector("[data-waitlist-title]");
+      if (firstName) title.textContent = "You're on the list, " + firstName;
+      title.focus();
+    }
 
-    var fields = [
-      { objectTypeId: "0-1", name: "firstname", value: firstName },
-      { objectTypeId: "0-1", name: "lastname", value: parts.join(" ") },
-      { objectTypeId: "0-1", name: "email", value: email },
-    ];
-    Object.keys(HUBSPOT.hidden).forEach(function (k) {
-      fields.push({ objectTypeId: "0-1", name: k, value: HUBSPOT.hidden[k] });
-    });
-    var context = { pageUri: location.href, pageName: document.title };
-    var hutk = cookie("hubspotutk"); // only present if HubSpot tracking is on the page
-    if (hutk) context.hutk = hutk;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = nameInput.value.trim().replace(/\s+/g, " ");
+      var email = emailInput.value.trim();
 
-    button.disabled = true;
-    show("loading", "Joining");
+      if (!name) { show("error", "Please enter your name."); nameInput.focus(); return; }
+      if (!EMAIL.test(email)) { show("error", "Please enter a valid email address."); emailInput.focus(); return; }
 
-    fetch(
-      "https://api.hsforms.com/submissions/v3/integration/submit/" +
-        HUBSPOT.portalId + "/" + HUBSPOT.formId,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fields: fields, context: context }),
-      }
-    )
-      .then(function (res) {
-        if (res.ok) { finish(firstName); return; }
-        return res.json().catch(function () { return {}; }).then(function (body) {
-          var bad = (body.errors || []).some(function (x) { return /EMAIL/.test(x.errorType || ""); });
-          throw new Error(bad ? "email" : "server");
-        });
-      })
-      .catch(function (err) {
-        button.disabled = false;
-        show(
-          "error",
-          err && err.message === "email"
-            ? "That email address doesn't look right. Please check it and try again."
-            : "Something went wrong. Please try again, or email amrit@nutrics.ca and we'll add you."
-        );
+      var parts = name.split(" ");
+      var firstName = parts.shift();
+      // A bot filled the hidden field: look successful, send nothing.
+      if (trap.value) { finish(firstName); return; }
+
+      var fields = [
+        { objectTypeId: "0-1", name: "firstname", value: firstName },
+        { objectTypeId: "0-1", name: "lastname", value: parts.join(" ") },
+        { objectTypeId: "0-1", name: "email", value: email },
+      ];
+      Object.keys(HUBSPOT.hidden).forEach(function (k) {
+        fields.push({ objectTypeId: "0-1", name: k, value: HUBSPOT.hidden[k] });
       });
-  });
+      var context = { pageUri: location.href, pageName: document.title };
+      var hutk = cookie("hubspotutk"); // only present if HubSpot tracking is on the page
+      if (hutk) context.hutk = hutk;
+
+      button.disabled = true;
+      show("loading", "Joining");
+
+      fetch(
+        "https://api.hsforms.com/submissions/v3/integration/submit/" +
+          HUBSPOT.portalId + "/" + HUBSPOT.formId,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fields: fields, context: context }),
+        }
+      )
+        .then(function (res) {
+          if (res.ok) { finish(firstName); return; }
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            var bad = (body.errors || []).some(function (x) { return /EMAIL/.test(x.errorType || ""); });
+            throw new Error(bad ? "email" : "server");
+          });
+        })
+        .catch(function (err) {
+          button.disabled = false;
+          show(
+            "error",
+            err && err.message === "email"
+              ? "That email address doesn't look right. Please check it and try again."
+              : "Something went wrong. Please try again, or email amrit@nutrics.ca and we'll add you."
+          );
+        });
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("form[data-waitlist]"), bind);
 })();

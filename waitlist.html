@@ -87,7 +87,7 @@
         </div>
 
         <div class="waitlist-card">
-          <form id="waitlistForm" novalidate>
+          <form id="waitlistForm" data-waitlist data-status="waitlistStatus" data-done="waitlistDone" novalidate>
             <h2>Save your spot</h2>
             <div class="form-group">
               <label for="waitlistName">Name</label>
@@ -131,7 +131,7 @@
 
           <div class="waitlist-done" id="waitlistDone" hidden>
             <span class="waitlist-done-icon"><i class="fas fa-check" aria-hidden="true"></i></span>
-            <h2 tabindex="-1" id="waitlistDoneTitle">You're on the list</h2>
+            <h2 tabindex="-1" data-waitlist-title>You're on the list</h2>
             <p>We'll email you before Nutrics opens in Toronto.</p>
             <a href="/" class="btn btn-outline waitlist-home">Back to Nutrics</a>
           </div>

@@ -126,15 +126,6 @@
     color: var(--primary-text);
 }
 
-/* Off-screen rather than display:none, so naive bots still see and fill it. */
-.waitlist-trap {
-    position: absolute;
-    left: -10000px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-}
-
 .waitlist-done {
     text-align: center;
     padding: 1rem 0;

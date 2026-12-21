@@ -1611,32 +1611,55 @@
         <h2 class="section-title">Join the first 150</h2>
         <p class="section-description">
           Nutrics opens in Toronto with a founding group of 150
-          customers. Leave your email and we'll be in touch before
+          customers. Leave your name and email and we'll be in touch before
           launch.
         </p>
 
         <form
           id="launchForm"
           class="launch-form"
-          action="https://formsubmit.co/amritpal750@gmail.com"
-          method="POST"
+          data-waitlist
+          data-status="launchFormStatus"
+          data-done="launchDone"
+          novalidate
         >
-          <input type="text" name="_honey" style="display: none" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_next" value="#launch" />
-          <input type="hidden" name="_subject" value="New Nutrics launch signup" />
+          <label class="sr-only" for="launchName">Name</label>
           <input
-            type="email"
-            name="email"
-            placeholder="Enter your email address"
+            type="text"
+            id="launchName"
+            name="name"
+            autocomplete="name"
+            placeholder="Your name"
+            maxlength="100"
             required
           />
-          <button type="submit" class="btn" id="launchSubmitBtn">
-            Notify Me
-          </button>
+          <label class="sr-only" for="launchEmail">Email</label>
+          <input
+            type="email"
+            id="launchEmail"
+            name="email"
+            autocomplete="email"
+            placeholder="Your email"
+            maxlength="254"
+            required
+          />
+          <!-- Spam trap: hidden from people, filled by bots; never sent anywhere. -->
+          <div class="waitlist-trap" aria-hidden="true">
+            <label for="launchWebsite">Website</label>
+            <input type="text" id="launchWebsite" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn">Join the waitlist</button>
         </form>
-        <div class="form-status" id="launchFormStatus"></div>
-        <p class="launch-note">No spam — just a heads up when we go live.</p>
+        <p class="form-status" id="launchFormStatus" role="status" aria-live="polite"></p>
+        <div class="launch-done" id="launchDone" hidden>
+          <h3 tabindex="-1" data-waitlist-title>You're on the list</h3>
+          <p>We'll email you before Nutrics opens in Toronto.</p>
+        </div>
+        <p class="launch-note">
+          By joining, you agree to get emails from Nutrics about the Toronto
+          launch. No spam; unsubscribe any time. See our
+          <a href="/privacy">Privacy Policy</a>.
+        </p>
       </div>
     </section>
 
@@ -2096,54 +2119,6 @@
       });
     </script>
     <script>
-      // Launch signup form
-      document.addEventListener("DOMContentLoaded", function () {
-        const launchForm = document.getElementById("launchForm");
-        const launchFormStatus = document.getElementById("launchFormStatus");
-        const launchSubmitBtn = document.getElementById("launchSubmitBtn");
-
-        if (launchForm) {
-          launchForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-
-            launchFormStatus.className = "form-status loading";
-            launchFormStatus.textContent = "Submitting...";
-            launchSubmitBtn.disabled = true;
-
-            const formData = new FormData(launchForm);
-
-            fetch("https://formsubmit.co/ajax/amritpal750@gmail.com", {
-              method: "POST",
-              body: formData,
-              headers: {
-                Accept: "application/json",
-              },
-            })
-              .then((response) => {
-                if (!response.ok) {
-                  throw new Error("Network response was not ok");
-                }
-                return response.json();
-              })
-              .then(() => {
-                launchFormStatus.className = "form-status success";
-                launchFormStatus.textContent =
-                  "You're on the list — we'll email you when we launch.";
-                launchForm.reset();
-                launchSubmitBtn.disabled = true;
-              })
-              .catch((error) => {
-                launchFormStatus.className = "form-status error";
-                launchFormStatus.textContent =
-                  "There was a problem signing you up. Please try again.";
-                console.error("Launch form submission error:", error);
-                launchSubmitBtn.disabled = false;
-              });
-          });
-        }
-      });
-    </script>
-    <script>
       // Mobile Menu Toggle
       document
         .getElementById("mobileMenuBtn")
@@ -2185,5 +2160,6 @@
 
       gtag("config", "G-6WW7F07SK2");
     </script>
+    <script src="waitlist.js"></script>
   </body>
 </html>

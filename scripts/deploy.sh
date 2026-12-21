@@ -119,6 +119,16 @@ server {
         return 302 https://app.nutrics.ca/launch\$is_args\$args;
     }
 
+    # Short links in every email signature (nutrics-public-files/build_signatures.py).
+    # Signatures link here, never to the profiles, so a handle change is one edit
+    # below plus a deploy, not every person re-pasting. 302 so browsers don't cache it.
+    location = /instagram {
+        return 302 https://www.instagram.com/nutrics.ca;
+    }
+    location = /facebook {
+        return 302 https://www.facebook.com/nutrics.ca;
+    }
+
     # Fingerprint-free filenames, so keep this short enough that a deploy is
     # visible within the day without re-fetching 8MB of video every visit.
     location /assets/ {

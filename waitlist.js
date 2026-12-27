@@ -90,7 +90,13 @@
         }
       )
         .then(function (res) {
-          if (res.ok) { finish(firstName); return; }
+          if (res.ok) {
+            // Conversion count for Google Analytics on pages that load it: the form's id only,
+            // never the name or email.
+            if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { form_id: form.id || "waitlist" });
+            finish(firstName);
+            return;
+          }
           return res.json().catch(function () { return {}; }).then(function (body) {
             var bad = (body.errors || []).some(function (x) { return /EMAIL/.test(x.errorType || ""); });
             throw new Error(bad ? "email" : "server");

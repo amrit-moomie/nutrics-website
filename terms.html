@@ -28,16 +28,23 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="legal.css" />
+    <script>
+      // Opened at a section (privacy#delete-your-data is the data deletion URL we give Meta):
+      // jump there instantly, not with the site's smooth scroll, which can keep animating
+      // towards a position measured before the web fonts reflowed the page.
+      if (location.hash) document.documentElement.style.scrollBehavior = "auto";
+    </script>
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-icon-180x180.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#ffffff" />
     <!--
-      Drafted for Nutrics in December 2026. Not legal advice: have a lawyer review it before
-      launch. Every <mark class="confirm"> is a decision or fact still to be confirmed; resolve
-      them all first. Delivery days, windows and the 24-hour change cutoff match the app's
-      current settings (backend checkout/constants.ts).
+      Pre-launch terms, written from the founder's confirmed answers (December 2026). Not legal
+      advice: a lawyer must review them before commercial launch; the liability cap in section 17
+      is approved only provisionally and is flagged for that review. Payments and subscriptions
+      aren't live yet: sections 5, 6 and 8 describe how they will work and must match the app
+      when they ship.
     -->
   </head>
   <body class="legal-page">
@@ -77,7 +84,7 @@
             sections on allergens and nutrition information.
           </p>
           <p class="legal-meta">
-            Effective <mark class="confirm">[CONFIRM: effective date]</mark>
+            Effective December 26, 2026
           </p>
         </div>
 
@@ -113,9 +120,10 @@
             <section id="agreement">
               <h2>1. These terms</h2>
               <p>
-                Nutrics is operated by
-                <mark class="confirm">[CONFIRM: legal name of the company that operates Nutrics]</mark>
-                ("Nutrics", "we", "us"), based in Toronto, Ontario, Canada. These
+                Nutrics is operated by Nutrics AI Inc. ("Nutrics", "we", "us"), a
+                federally incorporated Canadian corporation (corporation number
+                16931570) at 18 King Street East, Suite 1400, Toronto, Ontario
+                M5C 1C4. These
                 terms apply to the Nutrics app for iOS and Android, the web app at
                 app.nutrics.ca, our website at nutrics.ca, and every order you
                 place with us (together, "Nutrics").
@@ -150,9 +158,9 @@
                 <li><strong>Children under 13</strong> may not use Nutrics.</li>
               </ul>
               <p>
-                We deliver only within our delivery area, which at launch is
-                <mark class="confirm">[CONFIRM: delivery area at launch, e.g. which parts of Toronto]</mark>.
-                The app tells you whether we deliver to your address.
+                At launch we deliver to selected postal codes in Toronto and the
+                Greater Toronto Area. The app tells you whether we deliver to your
+                postal code.
               </p>
             </section>
 
@@ -189,13 +197,16 @@
               <p>
                 Our menu changes. A meal you liked may not be available every week,
                 and we may change recipes, portions or partners. If a meal in your
-                order becomes unavailable, we'll
-                <mark class="confirm">[CONFIRM: substitution policy, e.g. offer a similar meal or a refund for that meal]</mark>.
+                order becomes unavailable, we'll ask you to approve a suitable
+                replacement, chosen with the allergies and dietary restrictions in
+                your profile in mind. If you don't accept it, we'll refund that
+                meal.
               </p>
               <p>
                 Nutrics is in its pre-launch period. Some features, such as payments
-                and recurring subscriptions, aren't available yet, and features may
-                change as we launch.
+                and recurring subscriptions, aren't available yet. Where these
+                terms describe them, they describe how they'll work once they're
+                available. Features may change as we launch.
               </p>
             </section>
 
@@ -203,15 +214,16 @@
               <h2>5. Ordering, prices and payment</h2>
               <ul>
                 <li>
-                  Prices are in Canadian dollars and shown in the app before you
-                  order. Taxes are
-                  <mark class="confirm">[CONFIRM: whether HST is included in or added to the prices shown]</mark>.
+                  Prices are in Canadian dollars. Meal prices are shown before
+                  applicable HST; taxes are added at checkout, and you'll see the
+                  final total before you pay.
                 </li>
                 <li>
-                  Your order is confirmed when <mark class="confirm">[CONFIRM: when an order counts as confirmed, e.g. when payment succeeds and we email a confirmation]</mark>.
+                  Your order is confirmed when your payment succeeds and we email
+                  you an order confirmation.
                 </li>
                 <li>
-                  Payments are processed by a third-party payment processor. By
+                  Payments will be processed by Stripe, our payment processor. By
                   ordering, you authorize us to charge your payment method for the
                   order total.
                 </li>
@@ -230,22 +242,26 @@
             <section id="subscriptions">
               <h2>6. Subscriptions</h2>
               <p>
-                <mark class="confirm">[CONFIRM: subscription model at launch. Everything in this section is a placeholder until decided.]</mark>
+                Subscriptions aren't available yet. When they launch, they'll work
+                like this:
               </p>
               <ul>
                 <li>
-                  A Nutrics subscription renews every week, and we charge your
-                  payment method for each week's order
-                  <mark class="confirm">[CONFIRM: when the weekly charge happens, e.g. a set day and time before delivery]</mark>,
-                  until you skip, pause or cancel.
+                  A Nutrics subscription renews automatically every week until you
+                  skip, pause or cancel.
+                </li>
+                <li>
+                  Your first order is charged when you sign up and your order is
+                  confirmed. After that, each week's order is charged automatically
+                  <strong>96 hours before your first scheduled delivery of that
+                  week</strong> (the "billing cutoff").
                 </li>
                 <li>
                   Before you subscribe, the app shows the price, what's included,
                   how often you'll be charged, and how to cancel.
                 </li>
                 <li>
-                  If a subscription price goes up, we'll tell you at least
-                  <mark class="confirm">[CONFIRM: notice period, e.g. 30 days]</mark>
+                  If a subscription price goes up, we'll tell you at least 30 days
                   before the change, and you can cancel before it applies.
                 </li>
               </ul>
@@ -255,13 +271,13 @@
               <h2>7. Delivery</h2>
               <ul>
                 <li>
-                  We deliver on <mark class="confirm">[CONFIRM: delivery days; the app currently offers Mondays and Thursdays]</mark>,
-                  in the delivery window you choose at checkout. Windows run
-                  between 9 a.m. and 8 p.m. local time.
+                  The app shows the delivery days and time slots available to you.
+                  We deliver in the slot you choose at checkout.
                 </li>
                 <li>
-                  You can change an order's delivery window in the app up to
-                  <mark class="confirm">[CONFIRM: change cutoff; the app currently allows changes up to 24 hours before the window starts]</mark>.
+                  You can change an order's delivery slot up to 24 hours before the
+                  scheduled delivery, subject to availability. This doesn't extend
+                  the billing cutoff for changing your meals or your subscription.
                 </li>
                 <li>
                   Give us a correct address and any access instructions, such as a
@@ -269,10 +285,12 @@
                   caused by wrong or incomplete details.
                 </li>
                 <li>
-                  Meals are perishable. Please be available to receive your order
-                  and refrigerate it right away.
-                  If no one is there,
-                  <mark class="confirm">[CONFIRM: what happens when no one is home, e.g. left at the door in an insulated bag, or returned]</mark>.
+                  Deliveries are attended: someone needs to be there to receive the
+                  order, and we won't leave meals unattended at your door. If no one
+                  is available, we'll take the meals back, keep them refrigerated,
+                  and contact you about redelivery. A redelivery fee may apply if
+                  we've told you about it beforehand. Refrigerate your meals as soon
+                  as you receive them.
                 </li>
                 <li>
                   Once an order is delivered, you're responsible for storing it
@@ -286,20 +304,27 @@
               <h2>8. Skipping, pausing and cancelling</h2>
               <ul>
                 <li>
-                  <strong>Skip a week or pause:</strong> you can skip a delivery or
-                  pause your subscription, for example while you travel, up to
-                  <mark class="confirm">[CONFIRM: skip and pause cutoff, e.g. X days before delivery]</mark>.
+                  <strong>Skip a week or pause:</strong> you can skip a week or pause
+                  your subscription, for example while you travel, before that
+                  week's billing cutoff (96 hours before your first scheduled
+                  delivery of the week). There's no limit on how long you can
+                  pause.
                 </li>
                 <li>
                   <strong>Cancel:</strong> you can cancel your subscription at any
-                  time <mark class="confirm">[CONFIRM: how to cancel, in the app or by email]</mark>.
-                  Cancelling stops future orders and charges.
+                  time, in the app or by emailing
+                  <a href="mailto:amrit@nutrics.ca?subject=Cancel%20my%20subscription">amrit@nutrics.ca</a>,
+                  with no cancellation fee. If you cancel before a week's billing
+                  cutoff, you won't be charged for that week. If you cancel after
+                  it, the cancellation applies from the following week, and the
+                  order already confirmed remains payable, subject to your rights
+                  under consumer protection law.
                 </li>
                 <li>
-                  <strong>Orders already in progress:</strong> after the cutoff,
-                  your kitchen has started buying and cooking for your order, so it
-                  can't be skipped, cancelled or refunded, except as set out in
-                  section 9.
+                  <strong>Orders already in progress:</strong> after the billing
+                  cutoff, our kitchens start buying and cooking for your order, so
+                  it can't be skipped or cancelled. Section 9 still applies if
+                  something is wrong with it.
                 </li>
               </ul>
             </section>
@@ -307,16 +332,18 @@
             <section id="refunds">
               <h2>9. Problems with an order and refunds</h2>
               <p>
-                If something's wrong with your order, such as a missing or damaged
-                meal, the wrong meal, or a meal that arrives spoiled, tell us within
-                <mark class="confirm">[CONFIRM: reporting window, e.g. 48 hours of delivery]</mark>
-                at <a href="mailto:amrit@nutrics.ca?subject=Problem%20with%20my%20order">amrit@nutrics.ca</a>,
-                with a photo if you can.
+                If a meal is missing, incorrect, damaged or unsatisfactory, tell us
+                within 48 hours of delivery at
+                <a href="mailto:amrit@nutrics.ca?subject=Problem%20with%20my%20order">amrit@nutrics.ca</a>,
+                with photos if you can. Report a food-safety concern right away,
+                and don't eat a meal you think may be unsafe. This reporting window
+                doesn't limit your rights under consumer protection law.
               </p>
               <p>
-                We'll make it right with
-                <mark class="confirm">[CONFIRM: refund policy, e.g. a refund, a credit on a future order, or a replacement, and who decides]</mark>.
-                For food-safety reasons we can't take food back.
+                Depending on what happened and what you'd prefer, we'll offer a
+                refund, a replacement meal or a credit on your account. We can
+                refund only the affected meals rather than the whole order. For
+                food-safety reasons we can't take food back.
               </p>
               <p>
                 Refunds go back to your original payment method. Your bank or card
@@ -339,7 +366,12 @@
               <ul>
                 <li>
                   Our meals are cooked by independent culinary partners in their
-                  own kitchens. <mark class="confirm">[CONFIRM: what Nutrics requires of partner kitchens, e.g. a valid food premises licence, Toronto Public Health inspections, certified food handlers]</mark>
+                  own kitchens. Before a kitchen starts cooking for Nutrics, we
+                  require it to give us evidence of applicable food premises
+                  licensing or registration, satisfactory inspections by the local
+                  public health authority (including Toronto's DineSafe program
+                  where it applies), certified food handlers as the law requires,
+                  and commercial and product liability insurance.
                 </li>
                 <li>
                   The allergen information we show comes from our partners'
@@ -430,7 +462,11 @@
                 say so. Introductory offers are one per person.
               </p>
               <p>
-                <mark class="confirm">[CONFIRM: rules for the launch tasting vote water-bottle giveaway]</mark>
+                Giveaways, such as the water-bottle giveaway on our launch tasting
+                vote, are governed by their own rules, published with the giveaway.
+                If those rules differ from these terms, the giveaway rules apply to
+                that giveaway. No purchase is necessary to enter, and you don't
+                have to agree to marketing email.
               </p>
             </section>
 
@@ -503,7 +539,8 @@
                 </li>
                 <li>
                   Our total responsibility to you for any claim about Nutrics is
-                  limited to <mark class="confirm">[CONFIRM: liability cap, e.g. the amount you paid us in the 3 months before the claim]</mark>.
+                  limited to the greater of CAD $100 and the amount you paid us in
+                  the three months before the claim, as far as the law allows.
                 </li>
               </ul>
               <p>
@@ -548,9 +585,8 @@
                 We may update these terms as Nutrics changes. We'll post the new
                 version here with a new effective date. If a change matters, for
                 example to how subscriptions, cancellations or refunds work, we'll
-                tell you by email or in the app at least
-                <mark class="confirm">[CONFIRM: notice period, e.g. 30 days]</mark>
-                before it takes effect. If you don't agree with a change, you can
+                tell you by email or in the app at least 30 days before it takes
+                effect, unless the law requires otherwise. If you don't agree with a change, you can
                 cancel before it applies. If you keep using Nutrics after it
                 applies, the new terms apply to you.
               </p>
@@ -560,7 +596,7 @@
               <h2>21. Contact us</h2>
               <ul>
                 <li>Email: <a href="mailto:amrit@nutrics.ca?subject=Terms%20question">amrit@nutrics.ca</a></li>
-                <li>Mail: <mark class="confirm">[CONFIRM: mailing address]</mark></li>
+                <li>Mail: Nutrics AI Inc., 18 King Street East, Suite 1400, Toronto, ON M5C 1C4, Canada</li>
               </ul>
               <p>See also our <a href="/privacy">Privacy Policy</a>.</p>
             </section>
@@ -632,15 +668,17 @@
         }
       });
 
-      // A link straight to a section (privacy#delete-your-data is the data deletion URL we give
-      // Meta) jumps before the web fonts arrive; they reflow the text above it, so jump again.
+      // The first jump to a section happens before the web fonts arrive and reflow the text
+      // above it, so jump again once they have, then give in-page links smooth scrolling back.
       window.addEventListener("load", function () {
         var target = location.hash && document.getElementById(location.hash.slice(1));
-        if (target && document.fonts) {
-          document.fonts.ready.then(function () {
-            target.scrollIntoView({ behavior: "instant" });
-          });
-        }
+        var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+        fontsReady.then(function () {
+          if (target) target.scrollIntoView();
+          setTimeout(function () {
+            document.documentElement.style.scrollBehavior = "";
+          }, 100);
+        });
       });
     </script>
 

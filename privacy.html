@@ -28,16 +28,24 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="legal.css" />
+    <script>
+      // Opened at a section (privacy#delete-your-data is the data deletion URL we give Meta):
+      // jump there instantly, not with the site's smooth scroll, which can keep animating
+      // towards a position measured before the web fonts reflowed the page.
+      if (location.hash) document.documentElement.style.scrollBehavior = "auto";
+    </script>
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-icon-180x180.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#ffffff" />
     <!--
-      Drafted from what the Nutrics app, web app and website actually collect (checked against the
-      code, December 2026). Not legal advice: have a lawyer review it before launch. Every
-      <mark class="confirm"> is a decision or fact still to be confirmed; resolve them all first.
-      #delete-your-data is the data deletion instructions URL given to Meta: keep that id stable.
+      Pre-launch policy, written from what the Nutrics app, web app and website actually collect
+      (checked against the code, December 2026) and the founder's confirmed answers. Not legal
+      advice: a lawyer must review it before commercial launch. Describe only what is true today;
+      update it when payments, subscriptions, the onboarding consent step, log rotation or in-app
+      deletion ship. #delete-your-data is the data deletion instructions URL given to Meta, App
+      Store Connect and Google Play: keep that id stable.
     -->
   </head>
   <body class="legal-page">
@@ -77,7 +85,7 @@
             helps us process it, and how you can see, fix or delete it.
           </p>
           <p class="legal-meta">
-            Effective <mark class="confirm">[CONFIRM: effective date]</mark>
+            Effective December 26, 2026
           </p>
         </div>
 
@@ -120,8 +128,9 @@
             <section id="who-we-are">
               <h2>1. Who we are</h2>
               <p>
-                Nutrics (<mark class="confirm">[CONFIRM: legal name of the company that operates Nutrics]</mark>,
-                "Nutrics", "we", "us") is based in Toronto, Ontario, Canada. We
+                Nutrics is operated by Nutrics AI Inc. ("Nutrics", "we", "us"), a
+                federally incorporated Canadian corporation based in Toronto,
+                Ontario. We
                 make personalized weekly meal plans, have them cooked by trusted
                 local culinary partners to one Nutrics standard, and deliver them
                 every week.
@@ -180,9 +189,11 @@
               </ul>
               <p>
                 <strong>We treat all of this as sensitive personal information.</strong>
-                You choose whether to enter it, we use it only with your express
-                consent, and only to plan and portion your meals.
-                <mark class="confirm">[CONFIRM: add an explicit consent step in app onboarding before the health profile is collected]</mark>
+                We collect it only if you choose to enter it, we rely on your express
+                consent to use it, and we use it only to personalize, plan and
+                portion your meals, including through Nuri, our AI meal-planning
+                assistant. You can withdraw your consent at any time (see
+                <a href="#consent">section 5</a>).
               </p>
               <p class="legal-why">
                 <strong>Why:</strong> to calculate your nutrition targets, build
@@ -232,13 +243,15 @@
               <ul>
                 <li>The meals in each order, with their sizes and prices.</li>
                 <li>Your delivery address and any delivery instructions you give us.</li>
+                <li>Your phone number, to coordinate delivery and contact you about your order.</li>
                 <li>The delivery dates and windows you choose, and any changes you make to them.</li>
                 <li>Each order's status, for example scheduled, delivered or cancelled.</li>
               </ul>
               <p>
-                Nutrics doesn't take payments yet. When we do, a payment
-                processor will handle your card details on our behalf. We won't
-                receive or store your full card number.
+                Nutrics doesn't take payments yet. We've chosen Stripe as our
+                payment processor; once payments are live, Stripe will handle your
+                card details on our behalf, and we won't receive or store your full
+                card number.
               </p>
               <p class="legal-why">
                 <strong>Why:</strong> to have your meals cooked and delivered, to
@@ -402,9 +415,10 @@
               </p>
               <ul>
                 <li>
-                  <strong>Express consent:</strong> we ask for it before you give
-                  us sensitive information, such as your health and nutrition
-                  profile, and before we send you marketing email.
+                  <strong>Express consent:</strong> for sensitive information, such
+                  as your health and nutrition profile, and for marketing email.
+                  Marketing consent is always separate and never a condition of
+                  using Nutrics.
                 </li>
                 <li>
                   <strong>Implied consent:</strong> for less sensitive information
@@ -501,7 +515,7 @@
                     <td>HubSpot</td>
                     <td data-label="What they do">Waitlist and email</td>
                     <td data-label="What they receive">Waitlist name and email address</td>
-                    <td data-label="Location"><mark class="confirm">[CONFIRM: HubSpot data centre, US or EU]</mark></td>
+                    <td data-label="Location">Canada (Montréal data centre); some processing may take place elsewhere</td>
                   </tr>
                   <tr>
                     <td>Google</td>
@@ -525,25 +539,27 @@
               </table>
               <p>
                 OpenAI processes chats to generate Nuri's replies. Under OpenAI's
-                terms for business customers, it doesn't use this data to train
-                its models. <mark class="confirm">[CONFIRM: data sharing for training is turned off in the Nutrics OpenAI organization]</mark>
+                API terms, data sent through its API isn't used to train OpenAI's
+                models by default.
               </p>
               <p>We also share information with:</p>
               <ul>
                 <li>
                   <strong>Our culinary partners</strong>, the independent kitchens
-                  that cook your meals. They receive what they need to prepare your
-                  order, such as the meals, sizes and delivery date.
-                  <mark class="confirm">[CONFIRM: whether partners will see customer names, allergies or delivery addresses]</mark>
+                  that cook your meals, receive only production details: recipes,
+                  component specifications, quantities and preparation dates. They
+                  don't receive your name, contact details, address or health
+                  profile.
                 </li>
                 <li>
-                  <strong>Delivery:</strong> whoever delivers your order receives
-                  your name, delivery address, delivery window and instructions.
-                  <mark class="confirm">[CONFIRM: who delivers, Nutrics itself or a courier company]</mark>
+                  <strong>Delivery:</strong> Nutrics delivers orders with our own
+                  staff or contracted delivery personnel, who receive your name,
+                  phone number, delivery address, delivery window and
+                  instructions.
                 </li>
                 <li>
-                  <strong>A payment processor</strong>, once we take payments, to
-                  charge you and handle refunds.
+                  <strong>Stripe</strong>, our payment processor, once we take
+                  payments, to charge you and handle refunds.
                 </li>
                 <li>
                   <strong>Professional advisers</strong>, such as lawyers and
@@ -603,7 +619,7 @@
                   </tr>
                   <tr>
                     <td>Chats with Nuri</td>
-                    <td data-label="How long">While your account is open <mark class="confirm">[CONFIRM: or a shorter period, e.g. 12 months]</mark></td>
+                    <td data-label="How long">While your account is open. Deleted when you delete your account or ask us to delete them.</td>
                   </tr>
                   <tr>
                     <td>Order and payment records</td>
@@ -611,23 +627,23 @@
                   </tr>
                   <tr>
                     <td>Launch tasting vote entries</td>
-                    <td data-label="How long"><mark class="confirm">[CONFIRM: e.g. until the launch campaign ends, or 12 months]</mark>, unless you asked for launch emails and haven't unsubscribed</td>
+                    <td data-label="How long">12 months after Nutrics launches commercially. If you asked for emails, we keep your email address for that until you unsubscribe.</td>
                   </tr>
                   <tr>
                     <td>Waitlist</td>
-                    <td data-label="How long">Until you unsubscribe or ask us to delete it <mark class="confirm">[CONFIRM: or a fixed period]</mark></td>
+                    <td data-label="How long">Until you unsubscribe or ask us to delete it. After that we keep only the record of your consent and unsubscribe.</td>
                   </tr>
                   <tr>
                     <td>Website analytics</td>
-                    <td data-label="How long"><mark class="confirm">[CONFIRM: Google Analytics data retention setting, 2 or 14 months]</mark></td>
+                    <td data-label="How long">Event-level data is deleted after the retention period set in our Google Analytics account, never more than 14 months</td>
                   </tr>
                   <tr>
                     <td>Server logs</td>
-                    <td data-label="How long"><mark class="confirm">[CONFIRM: log retention period]</mark></td>
+                    <td data-label="How long">Only as long as we need them to troubleshoot and secure Nutrics</td>
                   </tr>
                   <tr>
                     <td>Database backups</td>
-                    <td data-label="How long">Deleted information can remain in backups for up to <mark class="confirm">[CONFIRM: Atlas backup retention]</mark> before it's overwritten</td>
+                    <td data-label="How long">Deleted information can remain in database backups for a limited time, until those backups expire</td>
                   </tr>
                 </tbody>
               </table>
@@ -728,8 +744,8 @@
                   <strong>Signed in with Apple and hid your email?</strong> Your
                   Nutrics account uses an address ending in
                   @privaterelay.appleid.com. Email us from the address Apple
-                  forwards to, say that you used Sign in with Apple, and we'll
-                  confirm through your relay address.
+                  forwards to and tell us you used Sign in with Apple. We'll check
+                  that the account is yours before deleting it.
                 </li>
               </ul>
               <p><strong>What we delete:</strong></p>
@@ -761,8 +777,9 @@
                 (named <code>_ga</code> and <code>_ga_…</code>) and receives
                 information about your visit, such as the pages you view, your
                 browser and device, and your approximate location. We use it only
-                to understand and improve our website.
-                <mark class="confirm">[CONFIRM: Google signals and ads personalization are turned off in Google Analytics]</mark>
+                to understand and improve our website, including how many people
+                join our waitlist. We don't send Google Analytics your name, email
+                address or any health information.
               </p>
               <p>
                 You can block or delete cookies in your browser settings, or use
@@ -815,7 +832,7 @@
               </p>
               <ul>
                 <li>Email: <a href="mailto:amrit@nutrics.ca?subject=Privacy%20question">amrit@nutrics.ca</a></li>
-                <li>Mail: <mark class="confirm">[CONFIRM: mailing address]</mark></li>
+                <li>Mail: Nutrics AI Inc., 18 King Street East, Suite 1400, Toronto, ON M5C 1C4, Canada</li>
               </ul>
               <p>
                 You can also contact the
@@ -891,15 +908,17 @@
         }
       });
 
-      // A link straight to a section (privacy#delete-your-data is the data deletion URL we give
-      // Meta) jumps before the web fonts arrive; they reflow the text above it, so jump again.
+      // The first jump to a section happens before the web fonts arrive and reflow the text
+      // above it, so jump again once they have, then give in-page links smooth scrolling back.
       window.addEventListener("load", function () {
         var target = location.hash && document.getElementById(location.hash.slice(1));
-        if (target && document.fonts) {
-          document.fonts.ready.then(function () {
-            target.scrollIntoView({ behavior: "instant" });
-          });
-        }
+        var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+        fontsReady.then(function () {
+          if (target) target.scrollIntoView();
+          setTimeout(function () {
+            document.documentElement.style.scrollBehavior = "";
+          }, 100);
+        });
       });
     </script>
 

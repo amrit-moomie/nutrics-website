@@ -1,15 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Privacy Policy - Nutrics</title>
     <meta
       name="description"
-      content="Nutrics' privacy policy is being finalized ahead of launch. Contact amrit@nutrics.ca with any questions in the meantime."
+      content="How Nutrics collects, uses, stores and protects your personal information, including your health profile and Google, Facebook or Apple sign-in, and how to delete your data."
     />
     <link rel="canonical" href="https://www.nutrics.ca/privacy" />
-    <meta name="robots" content="noindex, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nutrics" />
+    <meta property="og:url" content="https://www.nutrics.ca/privacy" />
+    <meta property="og:title" content="Nutrics Privacy Policy" />
+    <meta property="og:description" content="What Nutrics collects, why, who processes it, and how to access or delete your data." />
+    <meta property="og:image" content="https://www.nutrics.ca/assets/og-image.jpg" />
+    <meta property="og:locale" content="en_CA" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,35 +27,28 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="legal.css" />
+    <script>
+      // Opened at a section (privacy#delete-your-data is the data deletion URL we give Meta):
+      // jump there instantly, not with the site's smooth scroll, which can keep animating
+      // towards a position measured before the web fonts reflowed the page.
+      if (location.hash) document.documentElement.style.scrollBehavior = "auto";
+    </script>
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-icon-180x180.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#ffffff" />
-    <style>
-      .legal-main {
-        padding: 160px 0 120px;
-        min-height: 60vh;
-      }
-      .legal-main .container {
-        max-width: 760px;
-      }
-      .legal-main h1 {
-        font-family: var(--display);
-        font-size: clamp(2rem, 4vw, 2.75rem);
-        margin-bottom: 24px;
-      }
-      .legal-main p {
-        color: var(--gray);
-        margin-bottom: 20px;
-        font-size: 1.05rem;
-      }
-      .legal-main a {
-        color: var(--primary);
-      }
-    </style>
+    <!--
+      Pre-launch policy, written from what the Nutrics app, web app and website actually collect
+      (checked against the code, December 2026) and the founder's confirmed answers. Not legal
+      advice: a lawyer must review it before commercial launch. Describe only what is true today;
+      update it when payments, subscriptions, the onboarding consent step, log rotation or in-app
+      deletion ship. #delete-your-data is the data deletion instructions URL given to Meta, App
+      Store Connect and Google Play: keep that id stable.
+    -->
   </head>
-  <body>
+  <body class="legal-page">
     <header>
       <div class="container">
         <nav class="navbar">
@@ -62,38 +61,787 @@
             />
           </a>
           <div class="nav-links" id="navLinks">
-            <a href="/#about">About Us</a>
+            <a href="/">Home</a>
             <a href="/#engine">How It Works</a>
-            <a href="/#trust">Trust</a>
-            <a href="/#local-food">Local Food</a>
-            <a href="/#how-it-works">The App</a>
-            <a href="/#founding-150">Pricing</a>
             <a href="/partners">Partners</a>
-            <a href="/#contact">Contact</a>
+            <a href="/team">Team</a>
           </div>
-          <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
             <i class="fas fa-bars"></i>
           </button>
         </nav>
       </div>
     </header>
 
-    <main class="legal-main">
+    <main class="legal">
       <div class="container">
-        <h1>Privacy Policy</h1>
-        <p>
-          This page is being finalized ahead of launch. Nutrics is still a
-          pre-launch product, and our formal privacy policy — covering what
-          we collect, how it's used, and how you can access or delete it —
-          is being written alongside the product itself rather than
-          published as placeholder legal text.
-        </p>
-        <p>
-          If you have a question about your data in the meantime, email us
-          directly at
-          <a href="mailto:amrit@nutrics.ca?subject=Privacy%20Question">amrit@nutrics.ca</a>
-          and we'll answer it in plain language.
-        </p>
+        <div class="legal-intro">
+          <span class="legal-eyebrow">Legal</span>
+          <h1>Privacy Policy</h1>
+          <p class="legal-lede">
+            Nutrics plans your meals around your body and your goals, so we
+            ask for personal information, some of it about your health. This
+            policy explains, in plain language, what we collect, why, who
+            helps us process it, and how you can see, fix or delete it.
+          </p>
+          <p class="legal-meta">
+            Effective December 26, 2026
+          </p>
+        </div>
+
+        <div class="legal-layout">
+          <nav class="legal-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#who-we-are">Who we are</a></li>
+              <li><a href="#what-we-collect">What we collect and why</a></li>
+              <li><a href="#social-sign-in">Signing in with Google, Facebook or Apple</a></li>
+              <li><a href="#how-we-use">How we use it</a></li>
+              <li><a href="#consent">Your consent</a></li>
+              <li><a href="#marketing-email">Marketing email</a></li>
+              <li><a href="#who-processes">Who processes data for us</a></li>
+              <li><a href="#where-stored">Where it's stored</a></li>
+              <li><a href="#retention">How long we keep it</a></li>
+              <li><a href="#security">How we protect it</a></li>
+              <li><a href="#your-rights">Your rights</a></li>
+              <li><a href="#delete-your-data">Delete your data</a></li>
+              <li><a href="#cookies">Cookies and analytics</a></li>
+              <li><a href="#children">Children and teens</a></li>
+              <li><a href="#changes">Changes to this policy</a></li>
+              <li><a href="#contact">Contact us</a></li>
+            </ol>
+          </nav>
+
+          <article class="legal-body">
+            <div class="legal-summary">
+              <h2>The short version</h2>
+              <ul>
+                <li>We collect what we need to plan, cook and deliver your meals: your account, your nutrition profile, your food preferences and your orders.</li>
+                <li>Your health and nutrition profile is sensitive. We use it only to plan and portion your meals. We never sell it or use it for advertising.</li>
+                <li>If you sign in with Google, Facebook or Apple, we receive only your name, your email address and an account ID. We never post for you or see your friends or contacts.</li>
+                <li>We email you about offers only if you've agreed to it, and you can unsubscribe at any time.</li>
+                <li>Our servers are in Canada; our database and some service providers are in the United States.</li>
+                <li>To delete your account and data, email <a href="mailto:amrit@nutrics.ca?subject=Delete%20my%20Nutrics%20account">amrit@nutrics.ca</a> from your account's email address. We'll delete it within 30 days. See <a href="#delete-your-data">Delete your data</a>.</li>
+              </ul>
+            </div>
+
+            <section id="who-we-are">
+              <h2>1. Who we are</h2>
+              <p>
+                Nutrics is operated by Nutrics AI Inc. ("Nutrics", "we", "us"), a
+                federally incorporated Canadian corporation based in Toronto,
+                Ontario. We
+                make personalized weekly meal plans, have them cooked by trusted
+                local culinary partners to one Nutrics standard, and deliver them
+                every week.
+              </p>
+              <p>This policy covers:</p>
+              <ul>
+                <li>the Nutrics app for iOS and Android and the web app at app.nutrics.ca;</li>
+                <li>our launch tasting vote at app.nutrics.ca/launch;</li>
+                <li>our website at nutrics.ca, including the waitlist; and</li>
+                <li>emails between you and us.</li>
+              </ul>
+              <p>
+                We're responsible for the personal information we hold or that
+                others process for us. The person accountable for privacy at
+                Nutrics can be reached at
+                <a href="mailto:amrit@nutrics.ca?subject=Privacy%20question">amrit@nutrics.ca</a>.
+              </p>
+            </section>
+
+            <section id="what-we-collect">
+              <h2>2. What we collect and why</h2>
+              <p>
+                We collect information you give us, information created as you
+                use Nutrics, and a small amount of technical information. Here it
+                is, category by category.
+              </p>
+
+              <h3>Your account</h3>
+              <ul>
+                <li>Your name and email address.</li>
+                <li>
+                  A password, if you create one. We store only a one-way hash of
+                  it, so nobody at Nutrics can read your password.
+                </li>
+                <li>
+                  If you sign in with Google, Facebook or Apple: which one you
+                  used and the account ID it gives us. See
+                  <a href="#social-sign-in">section 3</a>.
+                </li>
+              </ul>
+              <p class="legal-why">
+                <strong>Why:</strong> to create your account, sign you in, and
+                contact you about your account and orders.
+              </p>
+
+              <h3>Your health and nutrition profile</h3>
+              <ul>
+                <li>Your age, height, weight, gender, activity level and body fat percentage.</li>
+                <li>Your goal, for example losing fat, maintaining your weight or building muscle.</li>
+                <li>Your allergies and the foods you avoid.</li>
+                <li>Whether you prefer metric or imperial units.</li>
+                <li>
+                  The daily calorie, protein, carbohydrate and fat targets we
+                  calculate from your profile, and any changes you make to them.
+                </li>
+              </ul>
+              <p>
+                <strong>We treat all of this as sensitive personal information.</strong>
+                We collect it only if you choose to enter it, we rely on your express
+                consent to use it, and we use it only to personalize, plan and
+                portion your meals, including through Nuri, our AI meal-planning
+                assistant. You can withdraw your consent at any time (see
+                <a href="#consent">section 5</a>).
+              </p>
+              <p class="legal-why">
+                <strong>Why:</strong> to calculate your nutrition targets, build
+                meal plans that fit them, choose portion sizes, and keep meals with
+                your allergens out of your plans.
+              </p>
+
+              <h3>Your food preferences, plans and feedback</h3>
+              <ul>
+                <li>The recipes you like or skip.</li>
+                <li>The meal plans you generate and save, including the meals, sizes and portions you choose.</li>
+                <li>
+                  Feedback on meals you receive: whether you ate a meal, whether you
+                  liked it, how the portion felt, a reason, and any note you write.
+                </li>
+              </ul>
+              <p class="legal-why">
+                <strong>Why:</strong> to suggest meals you'll actually want, keep
+                your plans where you left them, and improve our menus and
+                portions.
+              </p>
+
+              <h3>Chats with Nuri, our meal-planning assistant</h3>
+              <ul>
+                <li>
+                  What you type to Nuri and what Nuri replies. We save each
+                  conversation to your account so you can pick it up later.
+                </li>
+                <li>
+                  To answer you without asking again, Nuri also receives your goal,
+                  your daily calorie and protein targets, and your allergies. It
+                  doesn't receive your name, email address, age, height or weight.
+                </li>
+              </ul>
+              <p>
+                Nuri is powered by OpenAI, which processes your messages to write
+                Nuri's replies (see <a href="#who-processes">section 7</a>). Please
+                don't share anything in a chat that you don't want processed this
+                way, such as health details unrelated to your meals.
+              </p>
+              <p class="legal-why">
+                <strong>Why:</strong> to build and adjust your meal plans through
+                conversation.
+              </p>
+
+              <h3>Orders and delivery</h3>
+              <ul>
+                <li>The meals in each order, with their sizes and prices.</li>
+                <li>Your delivery address and any delivery instructions you give us.</li>
+                <li>Your phone number, to coordinate delivery and contact you about your order.</li>
+                <li>The delivery dates and windows you choose, and any changes you make to them.</li>
+                <li>Each order's status, for example scheduled, delivered or cancelled.</li>
+              </ul>
+              <p>
+                Nutrics doesn't take payments yet. We've chosen Stripe as our
+                payment processor; once payments are live, Stripe will handle your
+                card details on our behalf, and we won't receive or store your full
+                card number.
+              </p>
+              <p class="legal-why">
+                <strong>Why:</strong> to have your meals cooked and delivered, to
+                help you with any problem with an order, and to keep the business
+                and tax records the law requires.
+              </p>
+
+              <h3>The launch tasting vote</h3>
+              <p>
+                At app.nutrics.ca/launch, often reached from a QR code our team
+                hands out, we collect:
+              </p>
+              <ul>
+                <li>your email address and postal code;</li>
+                <li>what you want from Nutrics, and the recipes you like or pass on;</li>
+                <li>
+                  if you choose precise nutrition: your goal, gender, age, height,
+                  weight and activity level, and the targets we calculate from
+                  them;
+                </li>
+                <li>which email boxes you ticked, with the exact wording you agreed to;</li>
+                <li>which team member's QR code brought you, if any, and any prize code you win.</li>
+              </ul>
+              <p class="legal-why">
+                <strong>Why:</strong> to choose our launch menu, show what your plan
+                would cost, check whether we deliver to your area, award prizes,
+                and email you only if you asked us to.
+              </p>
+
+              <h3>The waitlist</h3>
+              <p>
+                When you join the waitlist on nutrics.ca, we collect your name and
+                email address and keep them in HubSpot, our email and contact
+                tool.
+              </p>
+              <p class="legal-why">
+                <strong>Why:</strong> to tell you when Nutrics opens and how to
+                join.
+              </p>
+
+              <h3>When you contact us</h3>
+              <p>
+                If you email us, we keep the message, your email address and
+                anything else you choose to send, so we can answer and help.
+              </p>
+
+              <h3>Usage and technical information</h3>
+              <ul>
+                <li>
+                  <strong>In the app</strong>, we record some actions, such as
+                  viewing an offer, swapping a meal or placing an order, to
+                  understand how people use Nutrics. These records contain no
+                  health information: no targets, nutrition numbers or allergies.
+                </li>
+                <li>
+                  <strong>On our website</strong>, Google Analytics measures visits.
+                  See <a href="#cookies">Cookies and analytics</a>.
+                </li>
+                <li>
+                  <strong>App updates:</strong> when the app checks for an update,
+                  Expo, our update service, receives technical details such as your
+                  device's IP address, platform and app version.
+                </li>
+                <li>
+                  <strong>Our servers</strong> handle your IP address to answer
+                  requests. On the public launch page we count requests from each
+                  IP address for a short time, in memory only, to block spam; we
+                  don't save those addresses. Our servers also keep technical logs,
+                  such as error reports, to fix problems.
+                </li>
+                <li>
+                  <strong>On your device</strong>, the app keeps a sign-in token so
+                  you stay signed in: in your phone's secure storage, or in your
+                  browser's storage on the web app.
+                </li>
+              </ul>
+            </section>
+
+            <section id="social-sign-in">
+              <h2>3. Signing in with Google, Facebook or Apple</h2>
+              <p>
+                You can create a Nutrics account or sign in with Google, Facebook
+                or Apple instead of a password. If you do, you don't set a Nutrics
+                password. Here is exactly what we receive:
+              </p>
+              <ul>
+                <li>
+                  <strong>Google:</strong> your name, your email address and your
+                  Google account ID. Google's basic profile can also include your
+                  profile photo; we don't save it.
+                </li>
+                <li>
+                  <strong>Facebook:</strong> your name, your email address and the
+                  ID Facebook gives your account for Nutrics. We ask Facebook only
+                  for your public profile and email address.
+                </li>
+                <li>
+                  <strong>Apple:</strong> your Apple account ID, your email address
+                  and, if you choose to share it, your name. Apple lets you hide
+                  your real email. If you do, we receive a private relay address
+                  ending in @privaterelay.appleid.com, and Apple forwards our
+                  emails to you.
+                </li>
+              </ul>
+              <p>We use this information only to create your account and sign you in. We do not:</p>
+              <ul>
+                <li>post anything to your Google, Facebook or Apple account, or on your behalf;</li>
+                <li>read your friends list, contacts, photos or messages;</li>
+                <li>receive your Google, Facebook or Apple password.</li>
+              </ul>
+              <p>
+                If a Nutrics account already uses the same email address, signing
+                in with Google, Facebook or Apple connects to that account.
+              </p>
+              <p>
+                You can remove Nutrics from your Google, Facebook or Apple account
+                settings at any time. That stops future sign-ins, but it doesn't
+                delete your Nutrics account or data. To do that, see
+                <a href="#delete-your-data">Delete your data</a>.
+              </p>
+              <p>
+                Google, Meta and Apple handle the sign-in itself under their own
+                privacy policies.
+              </p>
+            </section>
+
+            <section id="how-we-use">
+              <h2>4. How we use your information</h2>
+              <p>We use personal information to:</p>
+              <ul>
+                <li>run your account and sign you in;</li>
+                <li>calculate your nutrition targets and build, save and adjust your meal plans;</li>
+                <li>have your meals cooked by our culinary partners and delivered to you;</li>
+                <li>answer your questions and fix problems with orders;</li>
+                <li>send you messages about your account and orders;</li>
+                <li>send you news and offers, but only if you've agreed to (see <a href="#marketing-email">section 6</a>);</li>
+                <li>understand how Nutrics is used, and improve our menus, portions and app;</li>
+                <li>keep Nutrics secure and prevent fraud and abuse; and</li>
+                <li>meet our legal, tax and accounting obligations.</li>
+              </ul>
+              <p>
+                <strong>We don't sell personal information.</strong> We don't use
+                your health and nutrition profile for advertising, and we don't
+                share it with anyone for their own marketing.
+              </p>
+              <p>
+                When we use information to improve Nutrics, for example to see
+                which meals people like, we use it in combined or de-identified
+                form wherever we can.
+              </p>
+            </section>
+
+            <section id="consent">
+              <h2>5. Your consent</h2>
+              <p>
+                Canada's federal privacy law, the <em>Personal Information
+                Protection and Electronic Documents Act</em> (PIPEDA), applies to
+                Nutrics as a business in Ontario. Under PIPEDA we collect, use and
+                disclose personal information only with your consent, and only for
+                purposes a reasonable person would consider appropriate.
+              </p>
+              <ul>
+                <li>
+                  <strong>Express consent:</strong> for sensitive information, such
+                  as your health and nutrition profile, and for marketing email.
+                  Marketing consent is always separate and never a condition of
+                  using Nutrics.
+                </li>
+                <li>
+                  <strong>Implied consent:</strong> for less sensitive information
+                  that's plainly needed for what you asked for, such as using your
+                  address to deliver an order you placed.
+                </li>
+              </ul>
+              <p>
+                <strong>You can withdraw your consent at any time</strong> by
+                emailing <a href="mailto:amrit@nutrics.ca?subject=Withdraw%20consent">amrit@nutrics.ca</a>,
+                or for marketing email, by unsubscribing. We'll
+                tell you what withdrawing means: without a nutrition profile, for
+                example, we can't personalize your plans. Withdrawing consent
+                doesn't affect records the law requires us to keep.
+              </p>
+              <p>
+                We may share personal information without consent only where the
+                law allows or requires it, for example to comply with a court
+                order.
+              </p>
+            </section>
+
+            <section id="marketing-email">
+              <h2>6. Marketing email</h2>
+              <p>
+                Canada's Anti-Spam Legislation (CASL) governs the commercial
+                emails we send. We send news, offers and promotions only if:
+              </p>
+              <ul>
+                <li>
+                  you've given express consent, for example by ticking the box on
+                  the launch tasting vote or joining our waitlist; or
+                </li>
+                <li>
+                  CASL allows it because we have an existing business relationship
+                  with you, for example you bought from us in the last two years.
+                </li>
+              </ul>
+              <p>
+                Every marketing email identifies Nutrics, includes our mailing
+                address, and has an unsubscribe link. We act on unsubscribe
+                requests within 10 business days. You can also unsubscribe by
+                emailing <a href="mailto:amrit@nutrics.ca?subject=Unsubscribe">amrit@nutrics.ca</a>.
+              </p>
+              <p>
+                Messages about your account and orders, such as order confirmations
+                and delivery updates, aren't marketing. We send them as long as you
+                have an account or an open order.
+              </p>
+            </section>
+
+            <section id="who-processes">
+              <h2>7. Who processes data for us</h2>
+              <p>
+                We use service providers to run Nutrics. They process personal
+                information only on our behalf, under contracts and terms that
+                require them to protect it, and not for their own purposes.
+              </p>
+              <table class="legal-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Provider</th>
+                    <th scope="col">What they do</th>
+                    <th scope="col">What they receive</th>
+                    <th scope="col">Location</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Amazon Web Services (AWS)</td>
+                    <td data-label="What they do">Host our servers and this website</td>
+                    <td data-label="What they receive">Everything our servers handle</td>
+                    <td data-label="Location">Canada (Montréal region)</td>
+                  </tr>
+                  <tr>
+                    <td>MongoDB Atlas (MongoDB, Inc.)</td>
+                    <td data-label="What they do">Our database</td>
+                    <td data-label="What they receive">Your account, profile, plans, chats, orders and feedback</td>
+                    <td data-label="Location">United States (AWS, Northern Virginia)</td>
+                  </tr>
+                  <tr>
+                    <td>OpenAI</td>
+                    <td data-label="What they do">Power Nuri, the meal-planning assistant</td>
+                    <td data-label="What they receive">Your chat messages, plus your goal, calorie and protein targets, and allergies</td>
+                    <td data-label="Location">United States</td>
+                  </tr>
+                  <tr>
+                    <td>Expo (650 Industries)</td>
+                    <td data-label="What they do">Deliver app updates</td>
+                    <td data-label="What they receive">Device and app version details, IP address</td>
+                    <td data-label="Location">United States</td>
+                  </tr>
+                  <tr>
+                    <td>HubSpot</td>
+                    <td data-label="What they do">Waitlist and email</td>
+                    <td data-label="What they receive">Waitlist name and email address</td>
+                    <td data-label="Location">Canada (Montréal data centre); some processing may take place elsewhere</td>
+                  </tr>
+                  <tr>
+                    <td>Google</td>
+                    <td data-label="What they do">Website analytics (Google Analytics), Google sign-in, our business email</td>
+                    <td data-label="What they receive">Website usage data; sign-in details (section 3); emails you send us</td>
+                    <td data-label="Location">United States and elsewhere</td>
+                  </tr>
+                  <tr>
+                    <td>Meta (Facebook)</td>
+                    <td data-label="What they do">Facebook sign-in</td>
+                    <td data-label="What they receive">That you signed in to Nutrics with Facebook</td>
+                    <td data-label="Location">United States and elsewhere</td>
+                  </tr>
+                  <tr>
+                    <td>Apple</td>
+                    <td data-label="What they do">Sign in with Apple; relays email if you hide yours</td>
+                    <td data-label="What they receive">That you signed in to Nutrics with Apple; our emails to a relay address</td>
+                    <td data-label="Location">United States and elsewhere</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                OpenAI processes chats to generate Nuri's replies. Under OpenAI's
+                API terms, data sent through its API isn't used to train OpenAI's
+                models by default.
+              </p>
+              <p>We also share information with:</p>
+              <ul>
+                <li>
+                  <strong>Our culinary partners</strong>, the independent kitchens
+                  that cook your meals, receive only production details: recipes,
+                  component specifications, quantities and preparation dates. They
+                  don't receive your name, contact details, address or health
+                  profile.
+                </li>
+                <li>
+                  <strong>Delivery:</strong> Nutrics delivers orders with our own
+                  staff or contracted delivery personnel, who receive your name,
+                  phone number, delivery address, delivery window and
+                  instructions.
+                </li>
+                <li>
+                  <strong>Stripe</strong>, our payment processor, once we take
+                  payments, to charge you and handle refunds.
+                </li>
+                <li>
+                  <strong>Professional advisers</strong>, such as lawyers and
+                  accountants, under a duty of confidentiality.
+                </li>
+                <li>
+                  <strong>A buyer or successor</strong>, if Nutrics is sold, merged
+                  or reorganized. They must use your information as this policy
+                  describes.
+                </li>
+                <li>
+                  <strong>Authorities</strong>, when the law requires it.
+                </li>
+              </ul>
+              <p>
+                Our website also loads fonts from Google Fonts and icons from
+                Cloudflare's cdnjs. Your browser sends them your IP address to
+                fetch these files.
+              </p>
+            </section>
+
+            <section id="where-stored">
+              <h2>8. Where your information is stored</h2>
+              <p>
+                Our servers run on AWS in Canada. <strong>Our database is hosted in
+                the United States</strong> (MongoDB Atlas on AWS in Northern
+                Virginia), so your account, profile, plans, chats and orders are
+                stored there. Several of the providers in section 7 are also in the
+                United States or elsewhere.
+              </p>
+              <p>
+                Information stored outside Canada is subject to the laws of the
+                country it's stored in, and courts, law enforcement or national
+                security authorities there may be able to access it. We choose
+                providers that protect information to a standard comparable to
+                Canada's, and we bind them by contract to use it only for us.
+              </p>
+            </section>
+
+            <section id="retention">
+              <h2>9. How long we keep it</h2>
+              <p>
+                We keep personal information only as long as we need it for the
+                purposes in this policy, or as long as the law requires.
+              </p>
+              <table class="legal-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Information</th>
+                    <th scope="col">How long</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Account, profile, preferences, plans and feedback</td>
+                    <td data-label="How long">While your account is open. Deleted within 30 days of a deletion request.</td>
+                  </tr>
+                  <tr>
+                    <td>Chats with Nuri</td>
+                    <td data-label="How long">While your account is open. Deleted when you delete your account or ask us to delete them.</td>
+                  </tr>
+                  <tr>
+                    <td>Order and payment records</td>
+                    <td data-label="How long">As long as Canadian tax law requires, generally six years after the tax year they relate to</td>
+                  </tr>
+                  <tr>
+                    <td>Launch tasting vote entries</td>
+                    <td data-label="How long">12 months after Nutrics launches commercially. If you asked for emails, we keep your email address for that until you unsubscribe.</td>
+                  </tr>
+                  <tr>
+                    <td>Waitlist</td>
+                    <td data-label="How long">Until you unsubscribe or ask us to delete it. After that we keep only the record of your consent and unsubscribe.</td>
+                  </tr>
+                  <tr>
+                    <td>Website analytics</td>
+                    <td data-label="How long">Event-level data is deleted after the retention period set in our Google Analytics account, never more than 14 months</td>
+                  </tr>
+                  <tr>
+                    <td>Server logs</td>
+                    <td data-label="How long">Only as long as we need them to troubleshoot and secure Nutrics</td>
+                  </tr>
+                  <tr>
+                    <td>Database backups</td>
+                    <td data-label="How long">Deleted information can remain in database backups for a limited time, until those backups expire</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                If you unsubscribe, we keep a record of your email address so we
+                don't email you again.
+              </p>
+            </section>
+
+            <section id="security">
+              <h2>10. How we protect it</h2>
+              <ul>
+                <li>Information travels between your device and our servers encrypted (HTTPS).</li>
+                <li>Passwords are stored only as one-way hashes.</li>
+                <li>Our database provider encrypts stored data.</li>
+                <li>Your sign-in token stays on your device, in secure storage on phones.</li>
+                <li>Only people who need access to do their job can see personal information.</li>
+              </ul>
+              <p>
+                No system is perfectly secure. If a breach of security involving
+                your information creates a real risk of significant harm, we'll
+                notify you and the Office of the Privacy Commissioner of Canada as
+                PIPEDA requires, and keep a record of it.
+              </p>
+            </section>
+
+            <section id="your-rights">
+              <h2>11. Your rights: access, correction and withdrawal</h2>
+              <p>You can:</p>
+              <ul>
+                <li>
+                  <strong>See and update</strong> your profile, nutrition targets,
+                  liked and skipped recipes, and saved plans in the app at any time.
+                </li>
+                <li>
+                  <strong>Ask for a copy</strong> of the personal information we
+                  hold about you, how we've used it, and who we've shared it with.
+                </li>
+                <li>
+                  <strong>Ask us to correct</strong> anything that's inaccurate or
+                  incomplete.
+                </li>
+                <li>
+                  <strong>Withdraw consent</strong> or unsubscribe from marketing
+                  email (see sections 5 and 6).
+                </li>
+                <li>
+                  <strong>Delete your account and data</strong> (see the next
+                  section).
+                </li>
+              </ul>
+              <p>
+                Email <a href="mailto:amrit@nutrics.ca?subject=Privacy%20request">amrit@nutrics.ca</a>
+                from your account's email address. We may ask you to confirm your
+                identity before we act. We'll respond within 30 days, and there's
+                no charge.
+              </p>
+              <p>
+                If you're not satisfied with how we've handled your request, you
+                can complain to the
+                <a href="https://www.priv.gc.ca/" rel="noopener">Office of the Privacy Commissioner of Canada</a>.
+              </p>
+            </section>
+
+            <section id="delete-your-data">
+              <h2>12. Delete your data</h2>
+              <p>
+                You can ask us to delete your Nutrics account and the data linked to
+                it at any time. This works the same whether you signed up with an
+                email and password or with Google, Facebook or Apple.
+              </p>
+              <div class="legal-callout">
+                <p><strong>How to delete your Nutrics account and data</strong></p>
+                <ol>
+                  <li>
+                    Email <a href="mailto:amrit@nutrics.ca?subject=Delete%20my%20Nutrics%20account">amrit@nutrics.ca</a>
+                    from the email address on your Nutrics account, with the
+                    subject "Delete my Nutrics account".
+                  </li>
+                  <li>
+                    We'll reply to confirm we've received it. If the request comes
+                    from a different address, we'll first check that the account is
+                    yours.
+                  </li>
+                  <li>
+                    We'll delete your account and its data within 30 days, and
+                    email you when it's done.
+                  </li>
+                </ol>
+              </div>
+              <ul>
+                <li>
+                  <strong>Signed in with Facebook or Google?</strong> Your Nutrics
+                  account uses the email address on that Facebook or Google
+                  account. Send your request from that address.
+                </li>
+                <li>
+                  <strong>Signed in with Apple and hid your email?</strong> Your
+                  Nutrics account uses an address ending in
+                  @privaterelay.appleid.com. Email us from the address Apple
+                  forwards to and tell us you used Sign in with Apple. We'll check
+                  that the account is yours before deleting it.
+                </li>
+              </ul>
+              <p><strong>What we delete:</strong></p>
+              <ul>
+                <li>your account, including the link to your Google, Facebook or Apple sign-in;</li>
+                <li>your health and nutrition profile and targets;</li>
+                <li>your liked and skipped recipes, saved meal plans, meal feedback, and chats with Nuri;</li>
+                <li>app activity records linked to you;</li>
+                <li>your launch tasting vote entry and waitlist contact, if they use the same email address.</li>
+              </ul>
+              <p><strong>What we may keep:</strong></p>
+              <ul>
+                <li>records of paid orders that tax law requires us to keep (see <a href="#retention">section 9</a>);</li>
+                <li>a record of your email address if you've unsubscribed, so we don't email you again;</li>
+                <li>copies in database backups, until they're overwritten (see <a href="#retention">section 9</a>).</li>
+              </ul>
+              <p>
+                Removing Nutrics from your Facebook, Google or Apple settings stops
+                future sign-ins but doesn't delete your data at Nutrics. Use the
+                steps above.
+              </p>
+            </section>
+
+            <section id="cookies">
+              <h2>13. Cookies and analytics</h2>
+              <p>
+                <strong>Website.</strong> Our website uses Google Analytics to count
+                visits and see which pages are useful. Google Analytics sets cookies
+                (named <code>_ga</code> and <code>_ga_…</code>) and receives
+                information about your visit, such as the pages you view, your
+                browser and device, and your approximate location. We use it only
+                to understand and improve our website, including how many people
+                join our waitlist. We don't send Google Analytics your name, email
+                address or any health information.
+              </p>
+              <p>
+                You can block or delete cookies in your browser settings, or use
+                Google's
+                <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out browser add-on</a>.
+                The website works without them.
+              </p>
+              <p>
+                <strong>App and web app.</strong> The Nutrics app doesn't contain
+                advertising or third-party analytics tools. It records some actions
+                in our own database (see <a href="#what-we-collect">section 2</a>).
+                When you sign in with Google or Facebook, we set a short-lived
+                security cookie to protect the sign-in from forgery. The web app
+                keeps your sign-in in your browser's storage.
+              </p>
+            </section>
+
+            <section id="children">
+              <h2>14. Children and teens</h2>
+              <p>
+                Nutrics isn't meant for children under 13, and we don't knowingly
+                collect personal information from them. If we learn that we have,
+                we'll delete it. If you think a child under 13 has given us
+                information, email <a href="mailto:amrit@nutrics.ca?subject=Child%27s%20information">amrit@nutrics.ca</a>.
+              </p>
+              <p>
+                Teens aged 13 to 17 may use a Nutrics account only with permission
+                from a parent or guardian, and can't place orders; ordering is for
+                adults 18 and over. A parent or guardian can contact us to review
+                or delete their teen's information.
+              </p>
+            </section>
+
+            <section id="changes">
+              <h2>15. Changes to this policy</h2>
+              <p>
+                We'll update this policy as Nutrics changes. When we do, we'll post
+                the new version here and update the effective date. If a change
+                matters, for example a new use of your health information, we'll
+                tell you by email or in the app before it takes effect and, where
+                the law requires, ask for your consent again.
+              </p>
+            </section>
+
+            <section id="contact">
+              <h2>16. Contact us</h2>
+              <p>
+                For questions about this policy or your information, or to make a
+                request:
+              </p>
+              <ul>
+                <li>Email: <a href="mailto:amrit@nutrics.ca?subject=Privacy%20question">amrit@nutrics.ca</a></li>
+                <li>Mail: Nutrics AI Inc., 18 King Street East, Suite 1400, Toronto, ON M5C 1C4, Canada</li>
+              </ul>
+              <p>
+                You can also contact the
+                <a href="https://www.priv.gc.ca/" rel="noopener">Office of the Privacy Commissioner of Canada</a>.
+              </p>
+              <p>See also our <a href="/terms">Terms of Service</a>.</p>
+            </section>
+          </article>
+        </div>
       </div>
     </main>
 
@@ -103,40 +851,35 @@
           <div class="footer-column">
             <h3 class="footer-brand"><img src="assets/brand/nutrics-wordmark-cream.svg" alt="Nutrics" width="140" height="30" /></h3>
             <p>
-              Your nutrition plan, already cooked — prepared weekly by
-              trusted local culinary partners, to one Nutrics standard.
+              Your nutrition, personalized. Great food, cooked by trusted
+              local culinary partners.
             </p>
           </div>
 
           <div class="footer-column">
             <h3>Quick Links</h3>
             <ul class="footer-links">
-              <li><a href="/#about">About Us</a></li>
               <li><a href="/#engine">How It Works</a></li>
-              <li><a href="/#trust">Trust</a></li>
-              <li><a href="/#local-food">Local Food</a></li>
               <li><a href="/#how-it-works">The App</a></li>
               <li><a href="/#founding-150">Pricing</a></li>
+              <li><a href="/team">Team</a></li>
               <li><a href="/#contact">Contact</a></li>
             </ul>
           </div>
 
           <div class="footer-column">
-            <h3>Our Services</h3>
+            <h3>For Partners</h3>
             <ul class="footer-links">
-              <li><a href="/#engine">Weekly Meal Plans</a></li>
-              <li><a href="/#how-it-works">Weekly Delivery</a></li>
-              <li><a href="/#about">Trusted Culinary Partners</a></li>
-              <li><a href="/#about">Transparent Nutrition</a></li>
-              <li><a href="/partners">Kitchen Partners</a></li>
+              <li><a href="/partners">Kitchen partners</a></li>
+              <li><a href="mailto:amrit@nutrics.ca?subject=Investor%20Inquiry">Investor inquiries</a></li>
             </ul>
           </div>
 
           <div class="footer-column">
             <h3>Stay Updated</h3>
             <p>
-              Sign up on our <a href="/waitlist">waitlist</a> to
-              be notified the moment Nutrics opens in your city.
+              Sign up on our <a href="/waitlist">waitlist</a> to join the
+              first 150 when Nutrics opens in Toronto in January 2027.
             </p>
           </div>
         </div>
@@ -163,6 +906,19 @@
             icon.classList.toggle("fa-times");
           });
         }
+      });
+
+      // The first jump to a section happens before the web fonts arrive and reflow the text
+      // above it, so jump again once they have, then give in-page links smooth scrolling back.
+      window.addEventListener("load", function () {
+        var target = location.hash && document.getElementById(location.hash.slice(1));
+        var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+        fontsReady.then(function () {
+          if (target) target.scrollIntoView();
+          setTimeout(function () {
+            document.documentElement.style.scrollBehavior = "";
+          }, 100);
+        });
       });
     </script>
 

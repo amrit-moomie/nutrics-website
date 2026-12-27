@@ -1,15 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Terms of Service - Nutrics</title>
     <meta
       name="description"
-      content="Nutrics' terms of service are being finalized ahead of launch. Contact amrit@nutrics.ca with any questions in the meantime."
+      content="The terms for using Nutrics: accounts, subscriptions, ordering, delivery, cancelling, refunds, allergens, nutrition information and the meal-planning assistant."
     />
     <link rel="canonical" href="https://www.nutrics.ca/terms" />
-    <meta name="robots" content="noindex, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nutrics" />
+    <meta property="og:url" content="https://www.nutrics.ca/terms" />
+    <meta property="og:title" content="Nutrics Terms of Service" />
+    <meta property="og:description" content="The terms for using Nutrics: accounts, ordering, delivery, cancelling, refunds and food safety." />
+    <meta property="og:image" content="https://www.nutrics.ca/assets/og-image.jpg" />
+    <meta property="og:locale" content="en_CA" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,35 +27,27 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="legal.css" />
+    <script>
+      // Opened at a section (privacy#delete-your-data is the data deletion URL we give Meta):
+      // jump there instantly, not with the site's smooth scroll, which can keep animating
+      // towards a position measured before the web fonts reflowed the page.
+      if (location.hash) document.documentElement.style.scrollBehavior = "auto";
+    </script>
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-icon-180x180.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#ffffff" />
-    <style>
-      .legal-main {
-        padding: 160px 0 120px;
-        min-height: 60vh;
-      }
-      .legal-main .container {
-        max-width: 760px;
-      }
-      .legal-main h1 {
-        font-family: var(--display);
-        font-size: clamp(2rem, 4vw, 2.75rem);
-        margin-bottom: 24px;
-      }
-      .legal-main p {
-        color: var(--gray);
-        margin-bottom: 20px;
-        font-size: 1.05rem;
-      }
-      .legal-main a {
-        color: var(--primary);
-      }
-    </style>
+    <!--
+      Pre-launch terms, written from the founder's confirmed answers (December 2026). Not legal
+      advice: a lawyer must review them before commercial launch; the liability cap in section 17
+      is approved only provisionally and is flagged for that review. Payments and subscriptions
+      aren't live yet: sections 5, 6 and 8 describe how they will work and must match the app
+      when they ship.
+    -->
   </head>
-  <body>
+  <body class="legal-page">
     <header>
       <div class="container">
         <nav class="navbar">
@@ -62,37 +60,548 @@
             />
           </a>
           <div class="nav-links" id="navLinks">
-            <a href="/#about">About Us</a>
+            <a href="/">Home</a>
             <a href="/#engine">How It Works</a>
-            <a href="/#trust">Trust</a>
-            <a href="/#local-food">Local Food</a>
-            <a href="/#how-it-works">The App</a>
-            <a href="/#founding-150">Pricing</a>
             <a href="/partners">Partners</a>
-            <a href="/#contact">Contact</a>
+            <a href="/team">Team</a>
           </div>
-          <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
             <i class="fas fa-bars"></i>
           </button>
         </nav>
       </div>
     </header>
 
-    <main class="legal-main">
+    <main class="legal">
       <div class="container">
-        <h1>Terms of Service</h1>
-        <p>
-          This page is being finalized ahead of launch. Nutrics is still a
-          pre-launch product, and our terms of service — covering ordering,
-          subscriptions, delivery and cancellation — are being written
-          alongside the product itself rather than published as placeholder
-          legal text.
-        </p>
-        <p>
-          If you have a question in the meantime, email us directly at
-          <a href="mailto:amrit@nutrics.ca?subject=Terms%20Question">amrit@nutrics.ca</a>
-          and we'll answer it in plain language.
-        </p>
+        <div class="legal-intro">
+          <span class="legal-eyebrow">Legal</span>
+          <h1>Terms of Service</h1>
+          <p class="legal-lede">
+            These terms are the agreement between you and Nutrics when you use
+            our app, web app and website, and when you order meals from us.
+            We've kept them as plain as we can. Please read them, especially the
+            sections on allergens and nutrition information.
+          </p>
+          <p class="legal-meta">
+            Effective December 26, 2026
+          </p>
+        </div>
+
+        <div class="legal-layout">
+          <nav class="legal-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#agreement">These terms</a></li>
+              <li><a href="#eligibility">Who can use Nutrics</a></li>
+              <li><a href="#accounts">Your account and sign-in</a></li>
+              <li><a href="#how-it-works">How Nutrics works</a></li>
+              <li><a href="#orders">Ordering, prices and payment</a></li>
+              <li><a href="#subscriptions">Subscriptions</a></li>
+              <li><a href="#delivery">Delivery</a></li>
+              <li><a href="#skipping-cancelling">Skipping, pausing and cancelling</a></li>
+              <li><a href="#refunds">Problems and refunds</a></li>
+              <li><a href="#allergens">Allergens and our kitchens</a></li>
+              <li><a href="#nutrition">Nutrition information</a></li>
+              <li><a href="#assistant">The meal-planning assistant</a></li>
+              <li><a href="#offers">Offers and promotions</a></li>
+              <li><a href="#acceptable-use">Acceptable use</a></li>
+              <li><a href="#content">Our content and yours</a></li>
+              <li><a href="#app-stores">App stores</a></li>
+              <li><a href="#liability">Liability</a></li>
+              <li><a href="#ending">Ending your account</a></li>
+              <li><a href="#governing-law">Governing law</a></li>
+              <li><a href="#changes">Changes to these terms</a></li>
+              <li><a href="#contact">Contact us</a></li>
+            </ol>
+          </nav>
+
+          <article class="legal-body">
+            <section id="agreement">
+              <h2>1. These terms</h2>
+              <p>
+                Nutrics is operated by Nutrics AI Inc. ("Nutrics", "we", "us"), a
+                federally incorporated Canadian corporation (corporation number
+                16931570) at 18 King Street East, Suite 1400, Toronto, Ontario
+                M5C 1C4. These
+                terms apply to the Nutrics app for iOS and Android, the web app at
+                app.nutrics.ca, our website at nutrics.ca, and every order you
+                place with us (together, "Nutrics").
+              </p>
+              <p>
+                By creating an account, placing an order or otherwise using
+                Nutrics, you agree to these terms and to our
+                <a href="/privacy">Privacy Policy</a>, which explains how we handle
+                your personal information. If you don't agree, please don't use
+                Nutrics.
+              </p>
+              <p>
+                Nothing in these terms takes away rights you have under Ontario's
+                consumer protection laws or other laws that can't be waived by
+                contract. Where these terms conflict with those laws, the laws
+                win.
+              </p>
+            </section>
+
+            <section id="eligibility">
+              <h2>2. Who can use Nutrics</h2>
+              <ul>
+                <li>
+                  <strong>To order meals or subscribe</strong>, you must be 18 or
+                  older.
+                </li>
+                <li>
+                  <strong>Teens aged 13 to 17</strong> may create an account and
+                  plan meals with permission from a parent or guardian, who agrees
+                  to these terms on their behalf. Teens can't place orders.
+                </li>
+                <li><strong>Children under 13</strong> may not use Nutrics.</li>
+              </ul>
+              <p>
+                At launch we deliver to selected postal codes in Toronto and the
+                Greater Toronto Area. The app tells you whether we deliver to your
+                postal code.
+              </p>
+            </section>
+
+            <section id="accounts">
+              <h2>3. Your account and sign-in</h2>
+              <ul>
+                <li>Give us accurate information, and keep it up to date, including your allergies.</li>
+                <li>One account per person. Your account is for you; don't share it.</li>
+                <li>
+                  Keep your password, or your Google, Facebook or Apple account,
+                  secure. You're responsible for what happens under your account
+                  until you tell us it's been compromised.
+                </li>
+                <li>
+                  If you sign in with Google, Facebook or Apple, their own terms
+                  also apply to that sign-in. The <a href="/privacy#social-sign-in">Privacy Policy</a>
+                  explains exactly what we receive from them.
+                </li>
+                <li>
+                  Tell us right away at <a href="mailto:amrit@nutrics.ca?subject=Account%20security">amrit@nutrics.ca</a>
+                  if you think someone else has used your account.
+                </li>
+              </ul>
+            </section>
+
+            <section id="how-it-works">
+              <h2>4. How Nutrics works</h2>
+              <p>
+                You tell us about your goals and preferences. We calculate
+                nutrition targets and build a weekly meal plan from our menu.
+                Independent local culinary partners cook the meals in their own
+                kitchens, to one Nutrics standard, and we get them to you.
+              </p>
+              <p>
+                Our menu changes. A meal you liked may not be available every week,
+                and we may change recipes, portions or partners. If a meal in your
+                order becomes unavailable, we'll ask you to approve a suitable
+                replacement, chosen with the allergies and dietary restrictions in
+                your profile in mind. If you don't accept it, we'll refund that
+                meal.
+              </p>
+              <p>
+                Nutrics is in its pre-launch period. Some features, such as payments
+                and recurring subscriptions, aren't available yet. Where these
+                terms describe them, they describe how they'll work once they're
+                available. Features may change as we launch.
+              </p>
+            </section>
+
+            <section id="orders">
+              <h2>5. Ordering, prices and payment</h2>
+              <ul>
+                <li>
+                  Prices are in Canadian dollars. Meal prices are shown before
+                  applicable HST; taxes are added at checkout, and you'll see the
+                  final total before you pay.
+                </li>
+                <li>
+                  Your order is confirmed when your payment succeeds and we email
+                  you an order confirmation.
+                </li>
+                <li>
+                  Payments will be processed by Stripe, our payment processor. By
+                  ordering, you authorize us to charge your payment method for the
+                  order total.
+                </li>
+                <li>
+                  If we made an obvious pricing error, we'll tell you and let you
+                  confirm or cancel the order before we charge you.
+                </li>
+                <li>
+                  We may refuse or cancel an order, for example if we can't deliver
+                  to your address or we suspect fraud. If we cancel, we'll refund
+                  anything you've paid for it.
+                </li>
+              </ul>
+            </section>
+
+            <section id="subscriptions">
+              <h2>6. Subscriptions</h2>
+              <p>
+                Subscriptions aren't available yet. When they launch, they'll work
+                like this:
+              </p>
+              <ul>
+                <li>
+                  A Nutrics subscription renews automatically every week until you
+                  skip, pause or cancel.
+                </li>
+                <li>
+                  Your first order is charged when you sign up and your order is
+                  confirmed. After that, each week's order is charged automatically
+                  <strong>96 hours before your first scheduled delivery of that
+                  week</strong> (the "billing cutoff").
+                </li>
+                <li>
+                  Before you subscribe, the app shows the price, what's included,
+                  how often you'll be charged, and how to cancel.
+                </li>
+                <li>
+                  If a subscription price goes up, we'll tell you at least 30 days
+                  before the change, and you can cancel before it applies.
+                </li>
+              </ul>
+            </section>
+
+            <section id="delivery">
+              <h2>7. Delivery</h2>
+              <ul>
+                <li>
+                  The app shows the delivery days and time slots available to you.
+                  We deliver in the slot you choose at checkout.
+                </li>
+                <li>
+                  You can change an order's delivery slot up to 24 hours before the
+                  scheduled delivery, subject to availability. This doesn't extend
+                  the billing cutoff for changing your meals or your subscription.
+                </li>
+                <li>
+                  Give us a correct address and any access instructions, such as a
+                  buzzer code. We're not responsible for a missed or late delivery
+                  caused by wrong or incomplete details.
+                </li>
+                <li>
+                  Deliveries are attended: someone needs to be there to receive the
+                  order, and we won't leave meals unattended at your door. If no one
+                  is available, we'll take the meals back, keep them refrigerated,
+                  and contact you about redelivery. A redelivery fee may apply if
+                  we've told you about it beforehand. Refrigerate your meals as soon
+                  as you receive them.
+                </li>
+                <li>
+                  Once an order is delivered, you're responsible for storing it
+                  safely. We do our best to arrive on time, but weather, traffic
+                  and other things outside our control can cause delays.
+                </li>
+              </ul>
+            </section>
+
+            <section id="skipping-cancelling">
+              <h2>8. Skipping, pausing and cancelling</h2>
+              <ul>
+                <li>
+                  <strong>Skip a week or pause:</strong> you can skip a week or pause
+                  your subscription, for example while you travel, before that
+                  week's billing cutoff (96 hours before your first scheduled
+                  delivery of the week). There's no limit on how long you can
+                  pause.
+                </li>
+                <li>
+                  <strong>Cancel:</strong> you can cancel your subscription at any
+                  time, in the app or by emailing
+                  <a href="mailto:amrit@nutrics.ca?subject=Cancel%20my%20subscription">amrit@nutrics.ca</a>,
+                  with no cancellation fee. If you cancel before a week's billing
+                  cutoff, you won't be charged for that week. If you cancel after
+                  it, the cancellation applies from the following week, and the
+                  order already confirmed remains payable, subject to your rights
+                  under consumer protection law.
+                </li>
+                <li>
+                  <strong>Orders already in progress:</strong> after the billing
+                  cutoff, our kitchens start buying and cooking for your order, so
+                  it can't be skipped or cancelled. Section 9 still applies if
+                  something is wrong with it.
+                </li>
+              </ul>
+            </section>
+
+            <section id="refunds">
+              <h2>9. Problems with an order and refunds</h2>
+              <p>
+                If a meal is missing, incorrect, damaged or unsatisfactory, tell us
+                within 48 hours of delivery at
+                <a href="mailto:amrit@nutrics.ca?subject=Problem%20with%20my%20order">amrit@nutrics.ca</a>,
+                with photos if you can. Report a food-safety concern right away,
+                and don't eat a meal you think may be unsafe. This reporting window
+                doesn't limit your rights under consumer protection law.
+              </p>
+              <p>
+                Depending on what happened and what you'd prefer, we'll offer a
+                refund, a replacement meal or a credit on your account. We can
+                refund only the affected meals rather than the whole order. For
+                food-safety reasons we can't take food back.
+              </p>
+              <p>
+                Refunds go back to your original payment method. Your bank or card
+                issuer may take a few business days to show them.
+              </p>
+            </section>
+
+            <section id="allergens">
+              <h2>10. Allergens, food safety and our kitchens</h2>
+              <div class="legal-callout">
+                <p>
+                  <strong>If you have a food allergy, please read this.</strong>
+                  Our culinary partners' kitchens handle many ingredients,
+                  including common allergens such as peanuts, tree nuts, milk,
+                  eggs, wheat, soy, sesame, fish and shellfish. We can't guarantee
+                  that any meal is free of an allergen, even if it isn't an
+                  ingredient.
+                </p>
+              </div>
+              <ul>
+                <li>
+                  Our meals are cooked by independent culinary partners in their
+                  own kitchens. Before a kitchen starts cooking for Nutrics, we
+                  require it to give us evidence of applicable food premises
+                  licensing or registration, satisfactory inspections by the local
+                  public health authority (including Toronto's DineSafe program
+                  where it applies), certified food handlers as the law requires,
+                  and commercial and product liability insurance.
+                </li>
+                <li>
+                  The allergen information we show comes from our partners'
+                  recipes. We work to keep it accurate, but recipes and suppliers
+                  can change, and cross-contact can happen in any kitchen.
+                </li>
+                <li>
+                  When you list allergies in your profile, we use them to keep meals
+                  with those allergens out of your plans. This filter depends on the
+                  information our partners give us and isn't a guarantee.
+                </li>
+                <li>
+                  Always check the ingredient and allergen information for each
+                  meal before you eat it. If you have a severe allergy, think
+                  carefully about whether Nutrics is right for you, and contact us
+                  before ordering.
+                </li>
+                <li>
+                  Keep meals refrigerated, eat them by the date on the label, and
+                  reheat them as the label directs.
+                </li>
+              </ul>
+            </section>
+
+            <section id="nutrition">
+              <h2>11. Nutrition information is an estimate, not medical advice</h2>
+              <ul>
+                <li>
+                  The calories, protein, carbohydrates and fat we show for each meal
+                  are estimates, based on recipes and portion sizes. Actual values
+                  vary from meal to meal.
+                </li>
+                <li>
+                  Your nutrition targets are calculated with standard formulas from
+                  the information you enter. They're general guidance for healthy
+                  adults, not a diagnosis or a treatment plan.
+                </li>
+                <li>
+                  Nutrics is not a healthcare provider and doesn't give medical or
+                  clinical nutrition advice. Nothing in Nutrics replaces advice
+                  from your doctor or another qualified health professional.
+                </li>
+                <li>
+                  Talk to your doctor before changing how you eat if you're
+                  pregnant or breastfeeding, have a medical condition such as
+                  diabetes, heart or kidney disease, have or have had an eating
+                  disorder, or take medication affected by diet.
+                </li>
+              </ul>
+            </section>
+
+            <section id="assistant">
+              <h2>12. The meal-planning assistant</h2>
+              <p>
+                Nuri, the meal-planning assistant in the app, is an automated tool
+                powered by a third-party AI service. It helps you build and adjust
+                meal plans from our menu.
+              </p>
+              <ul>
+                <li>
+                  Nuri can make mistakes. Its suggestions are not medical or
+                  nutrition advice, and section 11 applies to everything it says.
+                </li>
+                <li>
+                  Check the meals, sizes and allergen information in any plan Nuri
+                  suggests before you order. A suggested plan isn't an order until
+                  you check out.
+                </li>
+                <li>
+                  Don't use Nuri for anything other than planning your Nutrics
+                  meals, and don't try to make it behave in ways it isn't meant to.
+                </li>
+                <li>
+                  The <a href="/privacy#what-we-collect">Privacy Policy</a> explains
+                  what Nuri receives and how your chats are stored.
+                </li>
+              </ul>
+            </section>
+
+            <section id="offers">
+              <h2>13. Offers and promotions</h2>
+              <p>
+                From time to time we may run offers, such as founding-member
+                pricing, an introductory box or a launch giveaway. Each offer has
+                its own conditions, which we'll show you with the offer, for
+                example who's eligible, how many times it can be used, and when it
+                ends. Offers have no cash value and can't be transferred unless we
+                say so. Introductory offers are one per person.
+              </p>
+              <p>
+                Giveaways, such as the water-bottle giveaway on our launch tasting
+                vote, are governed by their own rules, published with the giveaway.
+                If those rules differ from these terms, the giveaway rules apply to
+                that giveaway. No purchase is necessary to enter, and you don't
+                have to agree to marketing email.
+              </p>
+            </section>
+
+            <section id="acceptable-use">
+              <h2>14. Acceptable use</h2>
+              <p>When you use Nutrics, don't:</p>
+              <ul>
+                <li>break the law, or use Nutrics for anyone else's illegal activity;</li>
+                <li>give false information, impersonate someone, or use someone else's account or payment method;</li>
+                <li>create several accounts to get offers more than once;</li>
+                <li>resell meals you bought from us;</li>
+                <li>copy, scrape or harvest our menus, recipes, photos or data by automated means;</li>
+                <li>reverse-engineer the app, get around its security, or interfere with how it works;</li>
+                <li>send anything harmful, such as malware, or try to overload our systems;</li>
+                <li>harass or abuse our team, our culinary partners or the people who deliver your meals.</li>
+              </ul>
+              <p>
+                If you do, we may suspend or close your account, after warning you
+                where that's reasonable.
+              </p>
+            </section>
+
+            <section id="content">
+              <h2>15. Our content and yours</h2>
+              <p>
+                The Nutrics name and logo, the app, our menus, meal photos, text and
+                software belong to Nutrics or our partners. We give you a personal,
+                non-transferable right to use the app for your own meal planning
+                and ordering. You may not copy or reuse our content for any other
+                purpose without our written permission.
+              </p>
+              <p>
+                You keep ownership of what you send us, such as meal feedback, notes
+                and messages. You let us use it to run and improve Nutrics, as the
+                <a href="/privacy">Privacy Policy</a> describes. If you send us ideas or suggestions, we may use them
+                without owing you anything.
+              </p>
+            </section>
+
+            <section id="app-stores">
+              <h2>16. App stores</h2>
+              <p>
+                If you got the app from the Apple App Store or Google Play, their
+                terms also apply to your download and use of it. These terms are
+                between you and Nutrics, not Apple or Google. Apple and Google
+                aren't responsible for the app, its content, maintenance or
+                support, or any claim about it. For iOS, Apple's
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Licensed Application End User License Agreement</a>
+                also applies.
+              </p>
+            </section>
+
+            <section id="liability">
+              <h2>17. Our responsibility to you</h2>
+              <p>
+                We'll provide Nutrics with reasonable care and skill. Beyond that,
+                and to the extent the law allows:
+              </p>
+              <ul>
+                <li>
+                  Nutrics is provided "as is". We don't promise that the app will
+                  always be available or error-free, or that following a meal plan
+                  will produce any particular result for your weight, body
+                  composition or health.
+                </li>
+                <li>
+                  We're not responsible for losses we couldn't reasonably have
+                  foreseen, for indirect losses such as lost profits, or for delays
+                  or failures caused by things outside our reasonable control.
+                </li>
+                <li>
+                  Our total responsibility to you for any claim about Nutrics is
+                  limited to the greater of CAD $100 and the amount you paid us in
+                  the three months before the claim, as far as the law allows.
+                </li>
+              </ul>
+              <p>
+                Nothing in these terms limits our responsibility for anything the
+                law doesn't allow us to limit, including death or personal injury
+                caused by our negligence, fraud, or your rights as a consumer
+                under Ontario law.
+              </p>
+            </section>
+
+            <section id="ending">
+              <h2>18. Ending your account</h2>
+              <p>
+                You can stop using Nutrics and ask us to delete your account at any
+                time. The <a href="/privacy#delete-your-data">Privacy Policy</a>
+                explains how. Deleting your account cancels any subscription, but
+                orders already past their cutoff will still be delivered and
+                charged.
+              </p>
+              <p>
+                We may suspend or close your account if you seriously or
+                repeatedly break these terms, or if we stop offering Nutrics. If we
+                close your account for a reason other than your breach, we'll
+                refund any orders you've paid for that we won't deliver.
+              </p>
+            </section>
+
+            <section id="governing-law">
+              <h2>19. Governing law</h2>
+              <p>
+                These terms are governed by the laws of Ontario and the federal laws
+                of Canada that apply there. Disputes will be heard by the courts of
+                Ontario, in Toronto, unless the law gives you the right to bring a
+                claim elsewhere. Before going to court, please contact us first;
+                most problems can be fixed quickly by email.
+              </p>
+            </section>
+
+            <section id="changes">
+              <h2>20. Changes to these terms</h2>
+              <p>
+                We may update these terms as Nutrics changes. We'll post the new
+                version here with a new effective date. If a change matters, for
+                example to how subscriptions, cancellations or refunds work, we'll
+                tell you by email or in the app at least 30 days before it takes
+                effect, unless the law requires otherwise. If you don't agree with a change, you can
+                cancel before it applies. If you keep using Nutrics after it
+                applies, the new terms apply to you.
+              </p>
+            </section>
+
+            <section id="contact">
+              <h2>21. Contact us</h2>
+              <ul>
+                <li>Email: <a href="mailto:amrit@nutrics.ca?subject=Terms%20question">amrit@nutrics.ca</a></li>
+                <li>Mail: Nutrics AI Inc., 18 King Street East, Suite 1400, Toronto, ON M5C 1C4, Canada</li>
+              </ul>
+              <p>See also our <a href="/privacy">Privacy Policy</a>.</p>
+            </section>
+          </article>
+        </div>
       </div>
     </main>
 
@@ -102,40 +611,35 @@
           <div class="footer-column">
             <h3 class="footer-brand"><img src="assets/brand/nutrics-wordmark-cream.svg" alt="Nutrics" width="140" height="30" /></h3>
             <p>
-              Your nutrition plan, already cooked — prepared weekly by
-              trusted local culinary partners, to one Nutrics standard.
+              Your nutrition, personalized. Great food, cooked by trusted
+              local culinary partners.
             </p>
           </div>
 
           <div class="footer-column">
             <h3>Quick Links</h3>
             <ul class="footer-links">
-              <li><a href="/#about">About Us</a></li>
               <li><a href="/#engine">How It Works</a></li>
-              <li><a href="/#trust">Trust</a></li>
-              <li><a href="/#local-food">Local Food</a></li>
               <li><a href="/#how-it-works">The App</a></li>
               <li><a href="/#founding-150">Pricing</a></li>
+              <li><a href="/team">Team</a></li>
               <li><a href="/#contact">Contact</a></li>
             </ul>
           </div>
 
           <div class="footer-column">
-            <h3>Our Services</h3>
+            <h3>For Partners</h3>
             <ul class="footer-links">
-              <li><a href="/#engine">Weekly Meal Plans</a></li>
-              <li><a href="/#how-it-works">Weekly Delivery</a></li>
-              <li><a href="/#about">Trusted Culinary Partners</a></li>
-              <li><a href="/#about">Transparent Nutrition</a></li>
-              <li><a href="/partners">Kitchen Partners</a></li>
+              <li><a href="/partners">Kitchen partners</a></li>
+              <li><a href="mailto:amrit@nutrics.ca?subject=Investor%20Inquiry">Investor inquiries</a></li>
             </ul>
           </div>
 
           <div class="footer-column">
             <h3>Stay Updated</h3>
             <p>
-              Sign up on our <a href="/waitlist">waitlist</a> to
-              be notified the moment Nutrics opens in your city.
+              Sign up on our <a href="/waitlist">waitlist</a> to join the
+              first 150 when Nutrics opens in Toronto in January 2027.
             </p>
           </div>
         </div>
@@ -162,6 +666,19 @@
             icon.classList.toggle("fa-times");
           });
         }
+      });
+
+      // The first jump to a section happens before the web fonts arrive and reflow the text
+      // above it, so jump again once they have, then give in-page links smooth scrolling back.
+      window.addEventListener("load", function () {
+        var target = location.hash && document.getElementById(location.hash.slice(1));
+        var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+        fontsReady.then(function () {
+          if (target) target.scrollIntoView();
+          setTimeout(function () {
+            document.documentElement.style.scrollBehavior = "";
+          }, 100);
+        });
       });
     </script>
 
